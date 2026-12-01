@@ -1,0 +1,81 @@
+{
+  "criterion": "lowest development nll (32 x 512 c4 train development manifest)",
+  "timing_s": {
+    "p3_selection_s": 2608.9799782,
+    "q3_selection_s": 1715.8951331130002
+  },
+  "env": [
+    {
+      "python": "3.11.12",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.1",
+      "cuda": "12.8",
+      "gpu": "NVIDIA L4",
+      "huggingface_hub": "0.36.2",
+      "gpu_memory_gb": 22.1
+    },
+    {
+      "python": "3.11.12",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.1",
+      "cuda": "12.8",
+      "gpu": "NVIDIA L4",
+      "huggingface_hub": "0.36.2",
+      "gpu_memory_gb": 22.1
+    },
+    {
+      "python": "3.11.12",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.1",
+      "cuda": "12.8",
+      "gpu": "NVIDIA L4",
+      "huggingface_hub": "0.36.2",
+      "gpu_memory_gb": 22.1
+    },
+    {
+      "python": "3.11.12",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.1",
+      "cuda": "12.8",
+      "gpu": "NVIDIA L4",
+      "huggingface_hub": "0.36.2",
+      "gpu_memory_gb": 22.1
+    }
+  ],
+  "development_rows": [
+    3581,
+    3590,
+    3687,
+    3794,
+    3809,
+    3821,
+    3936,
+    3994,
+    4081,
+    4175,
+    4190,
+    4225,
+    4235,
+    4248,
+    4257,
+    4298,
+    4400,
+    4460,
+    4466,
+    4502,
+    4511,
+    4517,
+    4604,
+    4622,
+    4629,
+    4656,
+    4658,
+    4665,
+    4666,
+    4676,
+    4703,
+    4722
+  ],
+  "p3_design": "factorial",
+  "p3_stage1_winners": {}
+}

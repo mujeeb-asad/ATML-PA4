@@ -1,0 +1,21 @@
+{
+  "development": {
+    "records": 2304,
+    "invariants_ok": 2304,
+    "identical_to_generator": 2304
+  },
+  "test": {
+    "records": 9216,
+    "invariants_ok": 9216,
+    "identical_to_generator": 9216
+  },
+  "train_streams": [
+    "K4_mixed",
+    "K4_near",
+    "K8_mixed",
+    "K8_near",
+    "K16_mixed",
+    "K16_near"
+  ],
+  "train_examples_each": 144000
+}

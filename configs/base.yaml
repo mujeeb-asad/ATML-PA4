@@ -1,0 +1,3 @@
+# shared by every task
+seed: 6304
+revisions_file: datasets/data/local_source_revisions.json   # pinned hf commits, written by setup_data.py --public

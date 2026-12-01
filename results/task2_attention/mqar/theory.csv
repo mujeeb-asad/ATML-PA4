@@ -1,0 +1,5 @@
+method,T,mean_positions_per_query,positions_last_query_per_head,pairs_all_heads_per_layer,pairs_per_head_mean,state_elements_per_layer,state_desc,state_bytes_per_layer_fp32,state_bytes_per_layer_fp16,state_bytes_model_fp32
+dense,256,128.5,"[256.0, 256.0, 256.0, 256.0]",131584,32896.0,65536,k and v for all T positions,262144,131072,524288
+window,256,56.125,"[64.0, 64.0, 64.0, 64.0]",57472,14368.0,16384,k and v for the last 64 positions,65536,32768,131072
+local_dilated,256,44.3125,"[64.0, 64.0, 64.0, 64.0]",45376,11344.0,40576,"k, v for the last 64 positions (local heads) and last 253 (dilated heads)",162304,81152,324608
+linear,256,128.5,"[256.0, 256.0, 256.0, 256.0]",131584,32896.0,4224,S (dh x dh) + z (dh) per head,16896,8448,33792

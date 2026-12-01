@@ -1,0 +1,23 @@
+{
+  "run": "dense_k16",
+  "seed": 6305,
+  "attn": "dense",
+  "k": 16,
+  "regime": "mixed",
+  "params": 436800,
+  "updates": 4500,
+  "train_seconds": 29.603537574999848,
+  "wall_seconds_incl_dev_eval": 31.426456797,
+  "ms_per_update": 6.578563905555522,
+  "peak_allocated_mb": 375.7998046875,
+  "final_train_loss": 0.00033700253057759253,
+  "env": {
+    "python": "3.11.12",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.1",
+    "cuda": "12.8",
+    "gpu": "NVIDIA L4",
+    "huggingface_hub": "0.36.2",
+    "gpu_memory_gb": 22.1
+  }
+}

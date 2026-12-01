@@ -1,0 +1,61 @@
+\section{Task 3: Policy distillation and speculative decoding}
+\label{sec:task3}
+
+This task distils a small draft model from a larger target and uses it to speed up the target's sampling. The target (also the teacher) is Qwen2.5-1.5B-Instruct and the draft (the student) is Qwen2.5-0.5B-Instruct, both in FP16 at temperature 1. Their tokenizers give identical ids, chat text and template ids on 140 prompts. For each method and seed (6304, 6305), a LoRA adapter (rank 8 on all attention projections, 1.08M parameters) is trained on exactly 40,000 teacher-scored response tokens, 30,000 from GSM8K and 10,000 short-form. The loss is the forward KL divergence from teacher $p_T$ to student $q_\phi$, averaged over the set $H$ of supervised response prefixes,
+\begin{equation}
+\mathcal{L}_{\mathrm{KD}}(\phi)=\frac{1}{|H|}\sum\nolimits_{h\in H}D_{\mathrm{KL}}\big(p_T(\cdot\mid h)\,\|\,q_\phi(\cdot\mid h)\big).
+\label{eq:kd}
+\end{equation}
+Off-policy training draws $H$ from a frozen pool of 800 teacher responses, on-policy training from the student's own rollouts. We evaluate on 120 held-out prompts (60 GSM8K, 30 familiar and 30 shifted extraction templates) on two T4 GPUs.
+
+Our speculative sampler is exact, so every speed result refers to the target's own output distribution. Each round, the draft proposes $\gamma$ tokens and the target scores them in one pass. With target and draft next-token distributions $p$ and $q$, proposal $x$ is accepted with probability $a(x)$, and the first rejected token is resampled from the residual $r$:
+\begin{equation}
+a(x)=\min\Big(1,\frac{p(x)}{q(x)}\Big),\qquad r(y)=\frac{[p(y)-q(y)]_+}{\sum_z[p(z)-q(z)]_+}.
+\label{eq:accept}
+\end{equation}
+A fully accepted round adds one bonus target token, and both caches are cut back to the committed tokens. On a three-symbol Markov chain with a known joint law, 100,000 sampled length-3 sequences match all 27 joint probabilities ($\chi^2=27.4$, 26 df, $p=0.39$; Table~\ref{tab:t3joint}). A sampler that resamples from $p$ instead of $r$ is rejected ($p<10^{-300}$). Runs at $\gamma=1$, at $\gamma=4$ with truncation, with draft equal to target and with EOS also pass. On the real models, split prefill and 7 to 23 rollbacks per prompt reproduce full-forward log-probabilities within 0.061, and no token follows EOS.
+
+Prefix banks, saved response prefixes from one generator, let every draft be judged on the same text. At each prefix, expected one-token acceptance is $1-\mathrm{TV}(p,q)=\sum_x\min(p(x),q(x))$, the mean of $a(x)$ over draft proposals. The staff bank script fails under the pinned transformers, so we rebuilt its banks with the same prompts, cap and positions, keeping its repetition penalty of 1.1 (``staff'' banks) and also drawing ``pure'' banks at plain temperature 1. Prefixes from our sampler give the original draft the same expected acceptance as pure teacher prefixes ($-0.002$\ci{$-0.013$}{0.008}) but not as staff ones ($+0.021$\ci{0.008}{0.036}). The pure banks share the sampler's law and are primary (Table~\ref{tab:t3banks}).
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{2.2pt}
+  \begin{tabular}{lcccccccc}
+    \toprule
+    & \multicolumn{4}{c}{Pure teacher bank, token-weighted} & \multicolumn{2}{c}{Measured $\alpha$} & \multicolumn{2}{c}{Speed ratio \scriptsize[95\% CI]} \\
+    \cmidrule(lr){2-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+    Draft & $D_{\mathrm{KL}}(p\|q)$ & $D_{\mathrm{KL}}(q\|p)$ & $1-\mathrm{TV}$ & 1 to 64 & $\gamma=2$ & $\gamma=4$ & $\gamma=2$ & $\gamma=4$ \\
+    \midrule
+    original & 0.185 & 0.215 & 0.880 & 0.867 & 0.862 & 0.866 & 0.977\ci{0.897}{1.067} & 0.885\ci{0.806}{0.973} \\
+    off 6304 & 0.159 & 0.205 & 0.885 & 0.876 & 0.876 & 0.871 & 1.003\ci{0.931}{1.082} & 0.816\ci{0.760}{0.886} \\
+    off 6305 & 0.160 & 0.206 & 0.885 & 0.874 & 0.876 & 0.870 & 0.996\ci{0.921}{1.082} & 0.852\ci{0.779}{0.935} \\
+    on 6304 & 0.160 & 0.221 & 0.881 & 0.873 & 0.880 & 0.875 & 1.005\ci{0.928}{1.097} & 0.895\ci{0.821}{0.981} \\
+    on 6305 & 0.165 & 0.268 & 0.869 & 0.861 & 0.860 & 0.868 & 1.004\ci{0.927}{1.088} & 0.876\ci{0.794}{0.974} \\
+    \bottomrule
+  \end{tabular}
+  \caption{\textbf{Draft alignment and speculative execution.} Left: forward and reverse KL and expected acceptance $1-\mathrm{TV}$ on 3,557 shared target-sampled prefixes, prefix-weighted (all positions; 1 to 64). Middle: accepted/examined proposals, 120 prompts $\times$ 2 repetitions. Right: target-only over speculative time per prompt, 95\% bootstrap CI. Target-only decoding runs at 24.3 to 24.8 tokens/s, speculative at 19.7 to 22.2. Sources: \file{dist\_summary.csv}, \file{spec\_summary.csv}, \file{spec\_ratio\_ci.csv}.}
+  \label{tab:task3}
+\end{table}
+
+Both methods used the same token budget but very different compute, with scoring, backward passes and memory matched. Every run scored 40,000 tokens in 157 updates (one overflowed on-policy update skipped). Off-policy KL falls by about a third, while on-policy KL, measured on the student's own prefixes, stays 1.6 to 2.2 times higher (Figure~\ref{fig:task3}a). Rollouts take 91\% of on-policy training (about 1,815\,s), against 177\,s for off-policy training plus a one-off 162\,s teacher pool. Merging takes 1.4 to 6.2\,s, and merged and unmerged drafts pick the same top token at 99.3 to 99.9\% of 738 positions.
+
+On shared prefixes, distillation lowers its training objective far more than it raises acceptance. Paired over prompts on the pure teacher bank, every student lowers forward KL by 0.035 to 0.038 (intervals below zero). Expected acceptance rises by 0.015\ci{0.009}{0.022} and 0.015\ci{0.008}{0.021} for the off-policy students and by 0.011\ci{0.005}{0.018} for on-policy seed 6304. On-policy seed 6305 gains only 0.004\ci{$-0.003$}{0.011}. On-policy is below off-policy at both seeds, by 0.004\ci{0.002}{0.006} and 0.011\ci{0.009}{0.013}, with equal forward KL but higher reverse KL. Explanation: on-policy seed 6305 is under-confident (top-token probability 0.800 against 0.857), which forward KL tolerates but TV penalises. The gains come from the familiar extraction templates, while GSM8K and the shifted templates do not move (Table~\ref{tab:t3pos}). Response position (0.73 to 0.92) and the students' own rollouts shift acceptance more than the draft does.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_task3.pdf}
+  \caption{\textbf{Distillation, acceptance and speed.} (a) $D_{\mathrm{KL}}(p_T\|q)$ per token (update mean) against teacher-scored tokens, each run on its own prefixes. (b) Expected acceptance on the teacher bank against measured acceptance; filled $\gamma=2$, hollow $\gamma=4$, dotted $y=x$. (c) Speed ratio with 95\% intervals over 120 prompts. (d) Time per request (s) by phase, original and on-policy 6304; black line: target-only. Sources: \file{distill/*/updates.csv}, \file{dist\_summary.csv}, \file{spec\_summary.csv}, \file{spec\_ratio\_ci.csv}.}
+  \label{fig:task3}
+\end{figure}
+
+Bank acceptance predicts measured acceptance well, but no draft speeds up generation. On the positions the 64-token benchmark visits, bank acceptance lies within 0.01 of the measured acceptance $\alpha$, the share of examined proposals accepted (Figure~\ref{fig:task3}b). From $\gamma=2$ to 4, the accepted prefix per round grows from 1.6 to 2.8 tokens and target passes per output token fall from 0.42 to 0.30. Acceptance per proposed token, counting proposals discarded after a rejection, falls from 0.80 to 0.70, and 45\% of runs end at EOS. Yet no draft beats its adjacent target-only run (Figure~\ref{fig:task3}c). Distillation raises paired acceptance at $\gamma=2$ by up to 0.020\ci{0.007}{0.033} but no speed ratio. The one separated pair, on-policy minus off-policy for seed 6304 at $\gamma=4$ ($+0.079$\ci{0.030}{0.136}), does not repeat for seed 6305.
+
+The draft's own cost explains the missing speedup. Let $c$ be the cost of one draft step and $v_\gamma$ the cost of verifying $\gamma+1$ tokens, both relative to one target step. The cost model predicts
+\begin{equation}
+\hat S_\gamma=\frac{1+\sum\nolimits_{j=1}^{\gamma}\alpha^j}{\gamma c+v_\gamma},\qquad\text{with break-even at }1+\sum\nolimits_{j=1}^{\gamma}\alpha^j=\gamma c+v_\gamma.
+\label{eq:speedup}
+\end{equation}
+An isolated draft step costs 29.5 to 31.6\,ms against the target's 35.9\,ms, so $c=0.82$ to 0.89, and $v_\gamma=0.96$ to 1.04. Draft proposals take about 60\% of a request at $\gamma=2$ and 73\% at $\gamma=4$, acceptance and rollback under 1\% (Figure~\ref{fig:task3}d). Explanation: at batch 1 on a T4, each step is dominated by per-layer kernel launches, and the draft has 24 layers against 28. The model projects 0.93 to 1.01 at $\gamma=2$ and 0.85 to 0.91 at $\gamma=4$, within 0.04 and 0.08 of the measured speedups. Its break-even $\alpha$ (0.87 to 0.93 at $\gamma=2$, 0.92 to 0.95 at $\gamma=4$) sits near or above the measured 0.86 to 0.88, beyond reach of distillation's gain of at most 0.02. An unmerged adapter is slower still (0.686\ci{0.657}{0.718}); peak memory and a fixed-length run ignoring EOS change nothing.
+
+As standalone models the drafts stay far behind the target, and distillation never pays for itself. At a 512-token cap the target solves 32.5\ci{22.5}{43.3} points more GSM8K problems than the original draft, and no student closes the gap (Table~\ref{tab:t3acc}). On-policy seed 6305 loses 18.3\ci{9.2}{28.3} points, and 42.5\% of its answers hit the cap. Every per-request saving is negative, so the upfront cost of about 346\,s off-policy or 1,995\,s on-policy is never recovered. On GSM8K-0000 every draft answers wrongly alone, yet the target accepts 44 to 49 of its 52 to 56 proposals (Table~\ref{tab:t3cases}). Two limits remain: per-phase synchronisation biases timing against speculation, and repetition order shifts the speed ratio (0.93 against 1.06 at $\gamma=2$) as much as the drafts differ.

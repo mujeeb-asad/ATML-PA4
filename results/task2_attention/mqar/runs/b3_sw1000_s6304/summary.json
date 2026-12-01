@@ -1,0 +1,29 @@
+{
+  "run": "b3_sw1000",
+  "seed": 6304,
+  "attn": "local_dilated",
+  "k": 16,
+  "regime": "mixed",
+  "curriculum": {
+    "first_regime": "near",
+    "switch": 1000
+  },
+  "params": 436800,
+  "updates": 4500,
+  "train_seconds": 35.326229957000024,
+  "wall_seconds_incl_dev_eval": 37.318247113999995,
+  "ms_per_update": 7.850273323777784,
+  "peak_allocated_mb": 375.7998046875,
+  "final_train_loss": 0.2906783902645111,
+  "test_evaluated": true,
+  "env": {
+    "python": "3.11.12",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.1",
+    "cuda": "12.8",
+    "gpu": "NVIDIA L4",
+    "huggingface_hub": "0.36.2",
+    "gpu_memory_gb": 22.1
+  },
+  "test_evaluated_after_selection": true
+}

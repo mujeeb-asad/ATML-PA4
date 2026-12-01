@@ -1,0 +1,116 @@
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{llll}
+    \toprule
+    dtype & request & status & dispatched kernel \\
+    \midrule
+    FP16 & default & runs & FLASH\_ATTENTION (\texttt{flash\_fwd\_kernel}) \\
+    FP16 & forced (all four) & all run & as forced \\
+    FP32 & default & runs & EFFICIENT\_ATTENTION (CUTLASS \texttt{fmha}) \\
+    FP32 & forced efficient / math & run & as forced \\
+    FP32 & forced flash / cuDNN & unsupported & ``No available kernel'' \\
+    \bottomrule
+  \end{tabular}
+  \caption{\textbf{Task 2: SDPA backends on the L4.} Dispatched or forced backend per dtype, read from the CUDA kernel names of a profiler trace. Unsupported conditions stay as rows in \file{part\_a/timing.csv}. Sources: \file{part\_a/backends.csv}.}
+  \label{tab:task2backends}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3.2pt}
+  \begin{tabular}{lccccccccc}
+    \toprule
+    & \multicolumn{3}{c}{$K=4$} & \multicolumn{3}{c}{$K=8$} & \multicolumn{3}{c}{$K=16$} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+    Model (training $K$, regime) & near & far & mixed & near & far & mixed & near & far & mixed \\
+    \midrule
+    dense (4, mixed) & 1.000 & 1.000 & 1.000 & .651 & .646 & .649 & .331 & .331 & .331 \\
+    dense (8, mixed) & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & .520 & .521 & .520 \\
+    dense (16, mixed) & .998 & 1.000 & 1.000 & .999 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 \\
+    dense (16, near) & .999 & .999 & 1.000 & .999 & .999 & .999 & 1.000 & .999 & .999 \\
+    window (4, near) & 1.000 & .015 & .261 & .656 & .015 & .160 & .350 & .016 & .074 \\
+    window (8, near) & 1.000 & .016 & .260 & 1.000 & .016 & .243 & .541 & .014 & .111 \\
+    window (16, near) & .999 & .015 & .259 & .999 & .015 & .243 & 1.000 & .015 & .224 \\
+    window (16, mixed) & .244 & .014 & .129 & .128 & .016 & .076 & .071 & .015 & .042 \\
+    linear (4, mixed) & .995 & .996 & .996 & .568 & .570 & .568 & .283 & .284 & .284 \\
+    linear (8, mixed) & .722 & .719 & .714 & .642 & .643 & .642 & .330 & .331 & .331 \\
+    linear (16, mixed) & .739 & .745 & .743 & .692 & .697 & .696 & .650 & .652 & .649 \\
+    local/dilated (4, mixed) & .308 & .297 & .300 & .152 & .145 & .148 & .075 & .073 & .072 \\
+    local/dilated (16, mixed) & .238 & .176 & .200 & .126 & .122 & .124 & .066 & .063 & .065 \\
+    B3 curriculum (16, near then mixed) & .994 & .967 & .980 & .997 & .890 & .942 & .999 & .841 & .920 \\
+    \midrule
+    dense (16, mixed) + W=64 at test & .998 & .015 & .259 & .999 & .016 & .244 & 1.000 & .015 & .224 \\
+    dense (16, near) + W=64 at test & .999 & .015 & .259 & .999 & .014 & .242 & 1.000 & .016 & .224 \\
+    dense (16, mixed) + top-64 at test & .998 & 1.000 & 1.000 & .999 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 \\
+    \bottomrule
+  \end{tabular}
+  \caption{\textbf{Task 2: MQAR test accuracy.} Mean of seeds 6304 to 6306 on 1,024 sequences per set; seed standard deviation at most 0.017 except linear attention at $K=8$ and 16 (up to 0.51, per-seed values in the text). Chance is $1/64$ over labels and $1/K$ over the values present. Sources: \file{mqar/test\_summary.csv}, \file{test\_by\_run.csv}.}
+  \label{tab:task2mqar}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{lcccccc}
+    \toprule
+    & \multicolumn{2}{c}{theory at $T=256$} & \multicolumn{2}{c}{training ($T=256$, $B=32$)} & \multicolumn{2}{c}{forward sweep, $T=8{,}192$} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+    Operator & pos./query & state B/layer & ms/update & peak MB & ms & extra MB \\
+    \midrule
+    dense (fused SDPA) & 128.5 & 262,144 & 6.30 to 6.64 & 376 & 32.0 & 32 \\
+    window (mask) & 56.1 & 65,536 & 7.08 to 7.43 & 376 & 81.0 & 1,120 \\
+    local/dilated (mask) & 44.3 & 162,304 & 7.49 to 7.88 & 376 & 96.0 & 1,312 \\
+    linear (prefix sums) & 128.5 & 16,896 & 29.57 to 30.03 & 3,320 & 23.8 & 2,112 \\
+    \bottomrule
+  \end{tabular}
+  \caption{\textbf{Task 2: theoretical against measured cost of the MQAR operators.} Positions per query and FP32 state at $T=256$; training time and peak memory (3 seeds); forward-only sweep at $T=8{,}192$ on fixed random $q,k,v$ ($B=8$, $H=4$, $d=32$, FP32, 10 repetitions). Masks and prefix sums are materialised. Sources: \file{mqar/theory.csv}, \file{sweep.csv}, \file{runs\_summary.csv}.}
+  \label{tab:task2cost}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{llcccccc}
+    \toprule
+    & & \multicolumn{3}{c}{2,048 target} & \multicolumn{3}{c}{4,096 target} \\
+    \cmidrule(lr){3-5}\cmidrule(lr){6-8}
+    Evidence & distractors & sink + recent & hybrid & hybrid evid. & sink + recent & hybrid & hybrid evid. \\
+    \midrule
+    start & 0 / 2 / 8 & 0.0 & 1.0 & 1.00 & 0.0 & 1.0 & 1.00 \\
+    middle & 0 / 2 & 0.0 & 1.0 & 1.00 & 0.0 & 1.0 & 1.00 \\
+    middle & 8 & 0.0 & 0.7 & 0.89 & 0.0 & 1.0 & 1.00 \\
+    end & 0 / 2 / 8 & 1.0 & 1.0 & 1.00 & 1.0 & 1.0 & 1.00 \\
+    \bottomrule
+  \end{tabular}
+  \caption{\textbf{Task 2: KV accuracy by cell.} Exact match over ten prompts per cell (descriptive) for the two policies that vary; FP16, question-aware eviction and INT4 channel-K score 1.0 and INT4 token 0.0 in all 18 cells. Hybrid evid.: share of evidence tokens in its FP16 selection. Sources: \file{kv/by\_cell.csv}.}
+  \label{tab:task2cells}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lcccccc}
+    \toprule
+    batch, context & pack & unpack & FP16 step & step with unpack & serialized MB & FP16 MB \\
+    \midrule
+    1, 2,048 & 19.9 & 12.5 & 25.0 & 37.4 & 16.5 & 58.7 \\
+    1, 4,096 & 24.8 & 21.6 & 25.4 & 38.5 & 33.0 & 117.4 \\
+    8, 2,048 & 198.7 & 190.2 & 27.1 & 210.2 & 132.1 & 469.8 \\
+    8, 4,096 & 435.0 & 392.8 & 26.0 & 416.7 & 264.2 & 939.5 \\
+    \bottomrule
+  \end{tabular}
+  \caption{\textbf{Task 2: packed-cache encode and decode benchmark.} INT4 channel-K / token-V on a real cache from a prefill of fixed random ids; ms, mean of 10 CUDA-synchronised repetitions after 3 warm-ups. ``Step with unpack'' dequantizes the whole cache to FP16, then runs one decode step. Sources: \file{kv/bench.csv}.}
+  \label{tab:task2bench}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{fig_task2_masks.pdf}
+  \caption{\textbf{Task 2: aligned generations.} Per prompt, the context positions each policy keeps in FP16, the gold evidence span (red) and the greedy output (green if correct). The prompts were fixed before the run (\texttt{kv\_mask\_save\_ids}: the first start, middle and end case without distractors and middle with eight, at both lengths). Sources: \file{kv/selection\_masks.jsonl}.}
+  \label{fig:task2masks}
+\end{figure}

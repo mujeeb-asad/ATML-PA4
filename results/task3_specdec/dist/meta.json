@@ -1,0 +1,19 @@
+{
+  "seconds": 302.25534544699985,
+  "drafts": [
+    "original",
+    "off_policy_s6304",
+    "off_policy_s6305",
+    "on_policy_s6304",
+    "on_policy_s6305"
+  ],
+  "env": {
+    "python": "3.13.16",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "cuda": "12.6",
+    "gpu": "Tesla T4",
+    "huggingface_hub": "0.36.2",
+    "gpu_memory_gb": 14.6
+  }
+}

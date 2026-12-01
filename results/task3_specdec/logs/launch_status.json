@@ -1,0 +1,98 @@
+[
+  {
+    "stage": "distill",
+    "seconds": 2348.289807091,
+    "jobs": [
+      {
+        "gpu": 0,
+        "cmd": "/usr/bin/python3 -m task3_specdec.distill --config configs/task3.yaml --method off_policy --seed 6304",
+        "returncode": 0,
+        "seconds": 250.63844127100003
+      },
+      {
+        "gpu": 1,
+        "cmd": "/usr/bin/python3 -m task3_specdec.distill --config configs/task3.yaml --method off_policy --seed 6305",
+        "returncode": 0,
+        "seconds": 250.740391703
+      },
+      {
+        "gpu": 1,
+        "cmd": "/usr/bin/python3 -m task3_specdec.distill --config configs/task3.yaml --method on_policy --seed 6305",
+        "returncode": 0,
+        "seconds": 2007.3936279910001
+      },
+      {
+        "gpu": 0,
+        "cmd": "/usr/bin/python3 -m task3_specdec.distill --config configs/task3.yaml --method on_policy --seed 6304",
+        "returncode": 0,
+        "seconds": 2016.3280837439997
+      },
+      {
+        "gpu": 1,
+        "cmd": "/usr/bin/python3 -m task3_specdec.merge --config configs/task3.yaml --runs off_policy_s6305 on_policy_s6305",
+        "returncode": 0,
+        "seconds": 23.296723792999728
+      },
+      {
+        "gpu": 0,
+        "cmd": "/usr/bin/python3 -m task3_specdec.merge --config configs/task3.yaml --runs off_policy_s6304 on_policy_s6304",
+        "returncode": 0,
+        "seconds": 23.82870465699989
+      },
+      {
+        "gpu": 1,
+        "cmd": "/usr/bin/python3 -m task3_specdec.banks --config configs/task3.yaml --kind students --runs off_policy_s6305 on_policy_s6305",
+        "returncode": 0,
+        "seconds": 59.79158489400015
+      },
+      {
+        "gpu": 0,
+        "cmd": "/usr/bin/python3 -m task3_specdec.banks --config configs/task3.yaml --kind students --runs off_policy_s6304 on_policy_s6304",
+        "returncode": 0,
+        "seconds": 57.493269970000256
+      }
+    ]
+  },
+  {
+    "stage": "eval",
+    "seconds": 6402.841742504999,
+    "jobs": [
+      {
+        "gpu": 0,
+        "cmd": "/usr/bin/python3 -m task3_specdec.dist_metrics --config configs/task3.yaml",
+        "returncode": 0,
+        "seconds": 322.1212660790002
+      },
+      {
+        "gpu": 1,
+        "cmd": "/usr/bin/python3 -m task3_specdec.accuracy --config configs/task3.yaml --models target draft off_policy_s6304 on_policy_s6304 off_policy_s6305 on_policy_s6305",
+        "returncode": 0,
+        "seconds": 565.0409673519998
+      },
+      {
+        "gpu": 1,
+        "cmd": "/usr/bin/python3 -m task3_specdec.spec_eval --config configs/task3.yaml --worker 1 --drafts off_policy_s6305 on_policy_s6305 --unmerged off_policy_s6304",
+        "returncode": 0,
+        "seconds": 4262.555755867001
+      },
+      {
+        "gpu": 0,
+        "cmd": "/usr/bin/python3 -m task3_specdec.spec_eval --config configs/task3.yaml --worker 0 --drafts original off_policy_s6304 on_policy_s6304",
+        "returncode": 0,
+        "seconds": 6080.7191276680005
+      }
+    ]
+  },
+  {
+    "stage": "analysis",
+    "seconds": 8.103343623999535,
+    "jobs": [
+      {
+        "gpu": 0,
+        "cmd": "/usr/bin/python3 -m task3_specdec.analysis --config configs/task3.yaml",
+        "returncode": 0,
+        "seconds": 8.1024887270014
+      }
+    ]
+  }
+]

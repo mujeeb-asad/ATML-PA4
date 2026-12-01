@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Caches
+.cache/
+hf_cache/
+
+# generated data (on the modal volume, not committed). the revision lock is copied into results/ instead
+datasets/data/public_locked/
+datasets/data/prefix_banks/
+datasets/data/local_source_revisions.json
+outputs/
+smoke/
+
+# Misc
+*.zip
+.DS_Store
+
+# latex build files of the report
+report/*.aux
+report/*.bbl
+report/*.blg
+report/*.log
+report/*.out
+kaggle_build/
+kaggle_out/

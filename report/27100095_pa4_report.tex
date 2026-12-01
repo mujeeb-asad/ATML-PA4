@@ -1,0 +1,75 @@
+\documentclass{article}
+
+\usepackage[main, final]{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{float}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlist{nosep,leftmargin=*,topsep=1pt}
+\graphicspath{{../results/report/}}
+\raggedbottom
+\captionsetup{font=footnotesize,labelfont=bf,skip=3pt}
+\captionsetup[table]{position=below,skip=4pt}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{5}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+
+%no conference notice at the bottom of the first page
+\makeatletter
+\renewcommand{\@notice}{\enlargethispage{2\baselineskip}}
+\makeatother
+
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\ci}[2]{{\scriptsize[#1, #2]}}
+\newcommand{\pp}{\,pp}
+
+\title{Compressing Weights, Attention and Decoding: Three Controlled Experiments on Efficient Language-Model Inference}
+
+\author{%
+  Mujeeb Asad \\
+  Student ID: 27100095 \\
+  Lahore University of Management Sciences \\
+  \texttt{27100095@lums.edu.pk}
+}
+
+\begin{document}
+
+\maketitle
+
+\input{abstract}
+
+\input{sec_intro}
+\input{sec_setup}
+\input{sec_task1}
+\input{sec_task2}
+\input{sec_task3}
+\input{sec_conclusion}
+
+\bibliographystyle{abbrvnat}
+{\small \bibliography{refs}}
+
+\input{appendix}
+
+\end{document}

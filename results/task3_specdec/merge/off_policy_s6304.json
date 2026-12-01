@@ -1,0 +1,16 @@
+{
+  "run": "off_policy_s6304",
+  "merge_s": 6.149886568000056,
+  "prompts": 8,
+  "max_abs_logit_diff": 0.1875,
+  "mean_of_max_abs_logit_diff": 0.15367984771728516,
+  "env": {
+    "python": "3.13.16",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "cuda": "12.6",
+    "gpu": "Tesla T4",
+    "huggingface_hub": "0.36.2",
+    "gpu_memory_gb": 14.6
+  }
+}

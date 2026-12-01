@@ -1,0 +1,13 @@
+{
+  "selected_run": "b3_sw1000",
+  "bootstrap_resamples": 10000,
+  "env": {
+    "python": "3.11.12",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.1",
+    "cuda": "12.8",
+    "gpu": "NVIDIA L4",
+    "huggingface_hub": "0.36.2",
+    "gpu_memory_gb": 22.1
+  }
+}

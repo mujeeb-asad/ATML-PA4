@@ -1,0 +1,55 @@
+{
+  "layers": 28,
+  "hidden": 1536,
+  "intermediate": 8960,
+  "heads": 12,
+  "kv_heads": 2,
+  "head_dim": 128,
+  "vocab": 151936,
+  "tied_embeddings": true,
+  "eligible_matrices": 196,
+  "projection_shapes": {
+    "q_proj": [
+      1536,
+      1536
+    ],
+    "k_proj": [
+      256,
+      1536
+    ],
+    "v_proj": [
+      256,
+      1536
+    ],
+    "o_proj": [
+      1536,
+      1536
+    ],
+    "gate_proj": [
+      8960,
+      1536
+    ],
+    "up_proj": [
+      8960,
+      1536
+    ],
+    "down_proj": [
+      1536,
+      8960
+    ]
+  },
+  "eligible_params": 1310195712,
+  "uncompressed_params": 233518592,
+  "uncompressed_breakdown": {
+    "embedding_tied_once": 233373696,
+    "norm_weights": 87552,
+    "biases": 57344
+  },
+  "total_unique_params": 1543714304,
+  "eligible_with_bias": [
+    "0.q_proj",
+    "0.k_proj",
+    "0.v_proj",
+    "..."
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "measure": "isolated_loss",
+  "dev_nll": 2.7775996660613176,
+  "eligible_bytes": 522031104,
+  "budget_bytes": 522031104,
+  "candidate": "q3_b3|isolated_loss"
+}

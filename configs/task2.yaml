@@ -1,0 +1,110 @@
+base_config: configs/base.yaml
+
+results_dir: results/task2_attention
+outputs_dir: outputs/task2           # mqar checkpoints (on the volume, not committed)
+data_dir: data/task2                 # generated mqar training streams (on the volume, not committed)
+
+# ---- part a: exact attention operators, synthetic q, k, v ~ normal(0, 1) ----
+a_batch: 2
+a_heads: 4
+a_head_dim: 64
+a_lengths: [256, 512, 1024, 2048, 4096, 8192]
+a_tile: 128                          # query and key tile of the tiled implementation in the accuracy and timing runs
+a_tile_check: [32, 64, 128, 256]     # tile sizes in the tile sweep
+a_tile_check_length: 1024            # length of the tile sweep and the causality test
+a_edge_length: 512
+a_edge_score_scales: [1, 10, 30]     # q and k multiplied by these -> extreme scores
+a_edge_masked_keys: 16               # first 16 keys of batch element 0 masked -> 16 rows with no allowed key
+a_warmup: 3
+a_reps: 10                           # manual: ten warmed-up repetitions per supported condition
+
+# ---- part b: mqar ----
+mqar:
+  T: 256
+  vocab: 256
+  d_model: 128
+  heads: 4                           # head dim 32
+  layers: 2
+  mlp_mult: 4
+  window: 64                         # sliding window W and the local heads of local_dilated
+  local_heads: 2                     # local_dilated -> 2 local heads + 2 dilated heads per block
+  dilation: 4                        # dilated heads see offsets 0, 4, ..., 252
+  dilated_positions: 64
+  eps: 1.0e-6                        # linear attention denominator
+  topk: 64                           # test-time content-selection control on dense models
+  lr: 8.0e-4
+  adam_betas: [0.9, 0.999]
+  weight_decay: 0.01                 # matrices only, biases / norm gains excluded (pa3 convention)
+  batch: 32
+  updates: 4500
+  warmup: 200
+  final_lr_frac: 0.15
+  clip: 1.0
+  checkpoints: [500, 1000, 1500, 2000, 3000, 4500]
+  log_every: 50
+  eval_batch: 512                    # evaluation only (no effect on results)
+seeds: [6304, 6305, 6306]
+
+# every trained architecture (b1, b2). k / regime = what it is trained on; every run is evaluated on all nine test sets
+runs:
+  dense_k4:          {attn: dense,         k: 4,  regime: mixed}
+  dense_k8:          {attn: dense,         k: 8,  regime: mixed}
+  dense_k16:         {attn: dense,         k: 16, regime: mixed}
+  dense_k16_near:    {attn: dense,         k: 16, regime: near}
+  window_k4_near:    {attn: window,        k: 4,  regime: near}
+  window_k8_near:    {attn: window,        k: 8,  regime: near}
+  window_k16_near:   {attn: window,        k: 16, regime: near}
+  window_k16_mixed:  {attn: window,        k: 16, regime: mixed}
+  linear_k4:         {attn: linear,        k: 4,  regime: mixed}
+  linear_k8:         {attn: linear,        k: 8,  regime: mixed}
+  linear_k16:        {attn: linear,        k: 16, regime: mixed}
+  dilated_k4:        {attn: local_dilated, k: 4,  regime: mixed}
+  dilated_k16:       {attn: local_dilated, k: 16, regime: mixed}
+
+# ---- b3: controlled intervention -> a reachable-first curriculum for the local/dilated model at K = 16 ----
+# motivation (b1/b2 dev and test results): dilated_k16 and window_k16_mixed stay at the 1/K level even on near queries,
+# while window_k16_near learns near queries by update 1,000 and dense_k16 (mixed) only by update 2,000. in the mixed
+# stream only about 21% of queries (d <= 64) are reachable by the local heads and about 42% by local + dilated heads
+# ((d - 1) divisible by 4), so most of the supervision is unanswerable for this architecture. the curriculum raises the
+# reachable share to 100% for updates 1 .. switch (near stream), then returns to the baseline's own mixed stream.
+# everything else is the dilated_k16 run: model, optimiser, schedule, 4,500 updates, seeds, test sets -> 0 extra
+# parameters, 0 extra persistent state, the same attended positions per query
+b3:
+  baseline: dilated_k16
+  attn: local_dilated
+  k: 16
+  first_regime: near                 # updates 1 .. switch, examples (u - 1) * 32 .. u * 32 - 1 of the near stream
+  then_regime: mixed                 # updates switch + 1 .. 4,500, the same example indices of the mixed stream
+  switch_candidates: [1000, 2000, 3000]
+  selection: highest mean over seeds 6304, 6305, 6306 of development accuracy on (K = 16, mixed) at update 4,500; ties -> the earlier switch
+  prediction: >-
+    stated before any b3 training or evaluation. against dilated_k16 on the K = 16 test sets: near accuracy rises from
+    0.07 to at least 0.90; far accuracy rises at most to the share of far queries a dilated head can reach (about 0.25)
+    plus the 1/K level on the rest, so 0.25 to 0.32 if the dilated heads learn the aligned offsets and about 0.06
+    otherwise; mixed accuracy lands between the local-reach share (0.21) and the local + dilated share (0.41) plus
+    chance on the rest. split by reachability, reachable queries should be near 1 and unreachable ones near 1/K. the
+    switch to the mixed stream is not expected to erase the near circuit, because near queries stay in that stream
+
+# forward-only operator sweep (fixed random q, k, v, fp32)
+sweep:
+  lengths: [256, 1024, 4096, 8192]
+  batch: 8
+  warmup: 3
+  reps: 10
+
+# ---- part c: kv cache of qwen2.5-1.5b-instruct ----
+kv_model: Qwen/Qwen2.5-1.5B-Instruct
+kv_revision_key: model_target
+kv_cases: datasets/data/kv_retrieval/kv_retrieval_cases.jsonl.gz
+kv_sinks: 8
+kv_recent: 64
+kv_hybrid_bits: 2
+kv_max_new_tokens: 16                # greedy; a five-digit code is 5 digit tokens + <|im_end|>
+kv_limit: null                       # smoke only
+kv_mask_save_ids: [KV-2048-start-0-00, KV-2048-middle-0-00, KV-2048-end-0-00, KV-2048-middle-8-00,
+                   KV-4096-start-0-00, KV-4096-middle-0-00, KV-4096-end-0-00, KV-4096-middle-8-00]
+kv_bench_batches: [1, 8]
+kv_bench_lengths: [2048, 4096]
+kv_bench_warmup: 3
+kv_bench_reps: 10
+bootstrap_resamples: 10000           # manual: at least 2,000

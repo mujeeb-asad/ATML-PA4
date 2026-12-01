@@ -1,0 +1,5 @@
+target,comparison,winner,other,diff_nll,lo,hi,sequences
+0.5,winner - runner-up,p3_s50|block_influence|linear|0.08,p3_s50|block_influence|linear|0.12,-0.0007035844758786625,-0.003118283066772344,0.0016644888667890726,32
+0.5,winner - uniform p2,p3_s50|block_influence|linear|0.08,p3_s50|uniform (p2 reference)|uniform|0,-0.018364669383983758,-0.0227431253099535,-0.014114258294826147,32
+0.75,winner - runner-up,p3_s75|isolated_loss|linear|0.16,p3_s75|block_influence|linear|0.12,-0.008793077301734958,-0.02221428418085671,0.005078091655909321,32
+0.75,winner - uniform p2,p3_s75|isolated_loss|linear|0.16,p3_s75|uniform (p2 reference)|uniform|0,-2.1093387775262284,-2.3242109745214536,-1.8801819815980398,32

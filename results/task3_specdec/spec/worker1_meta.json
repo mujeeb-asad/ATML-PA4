@@ -1,0 +1,24 @@
+{
+  "drafts": [
+    "off_policy_s6305",
+    "on_policy_s6305"
+  ],
+  "unmerged": "off_policy_s6304",
+  "setup_s": {
+    "target_load_s": 8.743922134000059,
+    "off_policy_s6305_load_s": 0.3419440669999858,
+    "on_policy_s6305_load_s": 0.3261478519998491,
+    "unmerged:off_policy_s6304_load_s": 1.2025574120002602,
+    "warmup_s": 2.008285902999887
+  },
+  "gpu": "Tesla T4",
+  "env": {
+    "python": "3.13.16",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "cuda": "12.6",
+    "gpu": "Tesla T4",
+    "huggingface_hub": "0.36.2",
+    "gpu_memory_gb": 14.6
+  }
+}

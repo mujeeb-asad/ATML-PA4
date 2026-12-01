@@ -1,0 +1,700 @@
+{
+  "host_cpu": "unknown",
+  "order": [
+    "base",
+    "p1_s25",
+    "p1_s50",
+    "p1_s75",
+    "p2_s25",
+    "p2_s50",
+    "p2_s75",
+    "p3_s50",
+    "p3_s75",
+    "p2_24",
+    "q1_b8",
+    "q1_b4",
+    "q1_b3",
+    "q2_b8",
+    "q2_b4",
+    "q2_b3",
+    "q3_b4",
+    "q3_b3",
+    "base_repeat"
+  ],
+  "rows": {
+    "base": {
+      "latency": {
+        "batch": 1,
+        "unit": "ms",
+        "warmup": 3,
+        "prefill_512": {
+          "mean_ms": 41.62482729999937,
+          "std_ms": 0.4900116337773917,
+          "median_ms": 41.37810850000534,
+          "min_ms": 41.272364999997535,
+          "reps": 10,
+          "peak_allocated_gb": 3.0433764457702637
+        },
+        "prefill_2048": {
+          "mean_ms": 160.06134909999903,
+          "std_ms": 2.8432084133538233,
+          "median_ms": 159.0840394999944,
+          "min_ms": 157.321567000011,
+          "reps": 10,
+          "peak_allocated_gb": 3.5234789848327637
+        },
+        "decode_64": {
+          "mean_ms": 1369.943703100006,
+          "std_ms": 12.137633501864636,
+          "median_ms": 1367.6235055000207,
+          "min_ms": 1349.1863000000137,
+          "reps": 10,
+          "per_token_ms": 21.405370360937592,
+          "prompt_tokens": 512,
+          "peak_allocated_gb": 3.0590410232543945
+        },
+        "weights_allocated_gb": 2.8990068435668945
+      },
+      "compression_s": 0.0
+    },
+    "p1_s25": {
+      "latency": {
+        "batch": 1,
+        "unit": "ms",
+        "warmup": 3,
+        "prefill_512": {
+          "mean_ms": 40.31638969999278,
+          "std_ms": 0.2469345534226285,
+          "median_ms": 40.32611099999883,
+          "min_ms": 40.02285999999344,
+          "reps": 10,
+          "peak_allocated_gb": 3.0433764457702637
+        },
+        "prefill_2048": {
+          "mean_ms": 157.57073879999552,
+          "std_ms": 1.9975665040395456,
+          "median_ms": 156.95313450000015,
+          "min_ms": 154.79113500001063,
+          "reps": 10,
+          "peak_allocated_gb": 3.5234789848327637
+        },
+        "decode_64": {
+          "mean_ms": 1381.8757325999939,
+          "std_ms": 14.360778324071465,
+          "median_ms": 1382.678375999987,
+          "min_ms": 1355.9759160000056,
+          "reps": 10,
+          "per_token_ms": 21.591808321874904,
+          "prompt_tokens": 512,
+          "peak_allocated_gb": 3.0590410232543945
+        },
+        "weights_allocated_gb": 2.8990068435668945
+      },
+      "compression_s": 50.283736989000005
+    },
+    "p1_s50": {
+      "latency": {
+        "batch": 1,
+        "unit": "ms",
+        "warmup": 3,
+        "prefill_512": {
+          "mean_ms": 40.46343609999781,
+          "std_ms": 0.5807236564924915,
+          "median_ms": 40.49648750000756,
+          "min_ms": 39.7219390000032,
+          "reps": 10,
+          "peak_allocated_gb": 3.0433764457702637
+        },
+        "prefill_2048": {
+          "mean_ms": 156.9103228999893,
+          "std_ms": 1.5765020115833688,
+          "median_ms": 156.80682849998107,
+          "min_ms": 154.9782809999556,
+          "reps": 10,
+          "peak_allocated_gb": 3.5234789848327637
+        },
+        "decode_64": {
+          "mean_ms": 1381.4834237999944,
+          "std_ms": 12.320072232428709,
+          "median_ms": 1386.2655355000015,
+          "min_ms": 1355.4897029999893,
+          "reps": 10,
+          "per_token_ms": 21.585678496874912,
+          "prompt_tokens": 512,
+          "peak_allocated_gb": 3.0590410232543945
+        },
+        "weights_allocated_gb": 2.8990068435668945
+      },
+      "compression_s": 50.816106416000025
+    },
+    "p1_s75": {
+      "latency": {
+        "batch": 1,
+        "unit": "ms",
+        "warmup": 3,
+        "prefill_512": {
+          "mean_ms": 39.61548030001154,
+          "std_ms": 0.21200344337799484,
+          "median_ms": 39.63932500002443,
+          "min_ms": 39.36741500001517,
+          "reps": 10,
+          "peak_allocated_gb": 3.0433764457702637
+        },
+        "prefill_2048": {
+          "mean_ms": 154.60308219998637,
+          "std_ms": 1.6535506435599228,
+          "median_ms": 154.43315499999244,
+          "min_ms": 151.99702299997853,
+          "reps": 10,
+          "peak_allocated_gb": 3.5234789848327637
+        },
+        "decode_64": {
+          "mean_ms": 1378.3424253000023,
+          "std_ms": 5.1133532566944355,
+          "median_ms": 1377.5932885000088,
+          "min_ms": 1371.9257679999828,
+          "reps": 10,
+          "per_token_ms": 21.536600395312536,
+          "prompt_tokens": 512,
+          "peak_allocated_gb": 3.0590410232543945
+        },
+        "weights_allocated_gb": 2.8990068435668945
+      },
+      "compression_s": 51.017482144999974
+    },
+    "p2_s25": {
+      "latency": {
+        "batch": 1,
+        "unit": "ms",
+        "warmup": 3,
+        "prefill_512": {
+          "mean_ms": 41.06122430000596,
+          "std_ms": 0.43113698608241996,
+          "median_ms": 40.89847049999662,
+          "min_ms": 40.74407500002053,
+          "reps": 10,
+          "peak_allocated_gb": 3.0433764457702637
+        },
+        "prefill_2048": {
+          "mean_ms": 159.39872820000005,
+          "std_ms": 3.260411968164683,
+          "median_ms": 157.59910299999547,
+          "min_ms": 156.76460299999917,
+          "reps": 10,
+          "peak_allocated_gb": 3.5234789848327637
+        },
+        "decode_64": {
+          "mean_ms": 1363.824346599989,
+          "std_ms": 4.310638749723284,
+          "median_ms": 1362.5732724999864,
+          "min_ms": 1358.9718439999956,
+          "reps": 10,
+          "per_token_ms": 21.309755415624828,
+          "prompt_tokens": 512,
+          "peak_allocated_gb": 3.0590410232543945
+        },
+        "weights_allocated_gb": 2.8990068435668945
+      },
+      "compression_s": 51.171050889000014
+    },
+    "p2_s50": {
+      "latency": {
+        "batch": 1,
+        "unit": "ms",
+        "warmup": 3,
+        "prefill_512": {
+          "mean_ms": 39.994868700006236,
+          "std_ms": 0.620126465860576,
+          "median_ms": 39.91711600002645,
+          "min_ms": 39.426677999983895,
+          "reps": 10,
+          "peak_allocated_gb": 3.0433764457702637
+        },
+        "prefill_2048": {
+          "mean_ms": 155.1730169000166,
+          "std_ms": 2.375629499686761,
+          "median_ms": 154.10562650001225,
+          "min_ms": 152.71914200002357,
+          "reps": 10,
+          "peak_allocated_gb": 3.5234789848327637
+        },
+        "decode_64": {
+          "mean_ms": 1377.5224249000075,
+          "std_ms": 16.306029230304144,
+          "median_ms": 1373.5479440000233,
+          "min_ms": 1349.4199189999563,
+          "reps": 10,
+          "per_token_ms": 21.523787889062618,
+          "prompt_tokens": 512,
+          "peak_allocated_gb": 3.0590410232543945
+        },
+        "weights_allocated_gb": 2.8990068435668945
+      },
+      "compression_s": 51.10129741100002
+    },
+    "p2_s75": {
+      "latency": {
+        "batch": 1,
+        "unit": "ms",
+        "warmup": 3,
+        "prefill_512": {
+          "mean_ms": 38.937972399992304,
+          "std_ms": 0.5257216917311487,
+          "median_ms": 38.87732850006387,
+          "min_ms": 38.42148199998974,
+          "reps": 10,
+          "peak_allocated_gb": 3.0433764457702637
+        },
+        "prefill_2048": {
+          "mean_ms": 152.0666312000003,
+          "std_ms": 2.406293300059557,
+          "median_ms": 151.68838150003694,
+          "min_ms": 149.0338479999309,
+          "reps": 10,
+          "peak_allocated_gb": 3.5234789848327637
+        },
+        "decode_64": {
+          "mean_ms": 1381.8859544999782,
+          "std_ms": 17.579977988164867,
+          "median_ms": 1377.7660405000347,
+          "min_ms": 1363.1356519999827,
+          "reps": 10,
+          "per_token_ms": 21.59196803906216,
+          "prompt_tokens": 512,
+          "peak_allocated_gb": 3.0590410232543945
+        },
+        "weights_allocated_gb": 2.8990068435668945
+      },
+      "compression_s": 50.171466605000035
+    },
+    "p3_s50": {
+      "latency": {
+        "batch": 1,
+        "unit": "ms",
+        "warmup": 3,
+        "prefill_512": {
+          "mean_ms": 39.62288229998876,
+          "std_ms": 0.4112884885963149,
+          "median_ms": 39.61032949996479,
+          "min_ms": 38.8932289999957,
+          "reps": 10,
+          "peak_allocated_gb": 3.0433764457702637
+        },
+        "prefill_2048": {
+          "mean_ms": 154.44354560000875,
+          "std_ms": 2.1379420403718012,
+          "median_ms": 154.44238250000808,
+          "min_ms": 151.15654700002779,
+          "reps": 10,
+          "peak_allocated_gb": 3.5234789848327637
+        },
+        "decode_64": {
+          "mean_ms": 1383.4613870999874,
+          "std_ms": 13.068158936780817,
+          "median_ms": 1382.7135155000292,
+          "min_ms": 1364.5925359999183,
+          "reps": 10,
+          "per_token_ms": 21.616584173437303,
+          "prompt_tokens": 512,
+          "peak_allocated_gb": 3.0590410232543945
+        },
+        "weights_allocated_gb": 2.8990068435668945
+      },
+      "compression_s": 50.271477415999925
+    },
+    "p3_s75": {
+      "latency": {
+        "batch": 1,
+        "unit": "ms",
+        "warmup": 3,
+        "prefill_512": {
+          "mean_ms": 38.82854009999619,
+          "std_ms": 0.5719879330309597,
+          "median_ms": 38.76611999999113,
+          "min_ms": 38.01830800000516,
+          "reps": 10,
+          "peak_allocated_gb": 3.0433764457702637
+        },
+        "prefill_2048": {
+          "mean_ms": 151.37968139999884,
+          "std_ms": 3.328514446141019,
+          "median_ms": 150.07759249999708,
+          "min_ms": 148.19639699999243,
+          "reps": 10,
+          "peak_allocated_gb": 3.5234789848327637
+        },
+        "decode_64": {
+          "mean_ms": 1400.188958300032,
+          "std_ms": 16.736247339124336,
+          "median_ms": 1401.759699500019,
+          "min_ms": 1368.5874920000742,
+          "reps": 10,
+          "per_token_ms": 21.877952473438,
+          "prompt_tokens": 512,
+          "peak_allocated_gb": 3.0590410232543945
+        },
+        "weights_allocated_gb": 2.8990068435668945
+      },
+      "compression_s": 50.11248429199998
+    },
+    "p2_24": {
+      "latency": {
+        "batch": 1,
+        "unit": "ms",
+        "warmup": 3,
+        "prefill_512": {
+          "mean_ms": 39.51763120001033,
+          "std_ms": 0.3300903735249918,
+          "median_ms": 39.49111550002726,
+          "min_ms": 38.93603999995321,
+          "reps": 10,
+          "peak_allocated_gb": 3.0433764457702637
+        },
+        "prefill_2048": {
+          "mean_ms": 154.72057540001742,
+          "std_ms": 2.0603282054511793,
+          "median_ms": 154.2286465000302,
+          "min_ms": 151.45594700004494,
+          "reps": 10,
+          "peak_allocated_gb": 3.5234789848327637
+        },
+        "decode_64": {
+          "mean_ms": 1370.9161746000177,
+          "std_ms": 12.293234143344876,
+          "median_ms": 1369.4741825000278,
+          "min_ms": 1355.8307780000405,
+          "reps": 10,
+          "per_token_ms": 21.420565228125277,
+          "prompt_tokens": 512,
+          "peak_allocated_gb": 3.0590410232543945
+        },
+        "weights_allocated_gb": 2.8990068435668945
+      },
+      "compression_s": 52.91547072399999
+    },
+    "q1_b8": {
+      "latency": {
+        "batch": 1,
+        "unit": "ms",
+        "warmup": 3,
+        "prefill_512": {
+          "mean_ms": 41.135227700010546,
+          "std_ms": 0.23648707071179728,
+          "median_ms": 41.0039199999801,
+          "min_ms": 40.98838400000204,
+          "reps": 10,
+          "peak_allocated_gb": 3.0433764457702637
+        },
+        "prefill_2048": {
+          "mean_ms": 159.15597429998343,
+          "std_ms": 1.8030430198756089,
+          "median_ms": 158.44512099999974,
+          "min_ms": 157.3565899999494,
+          "reps": 10,
+          "peak_allocated_gb": 3.5234789848327637
+        },
+        "decode_64": {
+          "mean_ms": 1365.5038003000186,
+          "std_ms": 19.089607933348578,
+          "median_ms": 1361.9280115000265,
+          "min_ms": 1345.0295430000097,
+          "reps": 10,
+          "per_token_ms": 21.33599687968779,
+          "prompt_tokens": 512,
+          "peak_allocated_gb": 3.0590410232543945
+        },
+        "weights_allocated_gb": 2.8990068435668945
+      },
+      "compression_s": 46.700882570999966
+    },
+    "q1_b4": {
+      "latency": {
+        "batch": 1,
+        "unit": "ms",
+        "warmup": 3,
+        "prefill_512": {
+          "mean_ms": 40.09233919999815,
+          "std_ms": 0.29152217876735687,
+          "median_ms": 40.17116999995096,
+          "min_ms": 39.713238999979694,
+          "reps": 10,
+          "peak_allocated_gb": 3.0433764457702637
+        },
+        "prefill_2048": {
+          "mean_ms": 158.92513289999215,
+          "std_ms": 2.612374503513511,
+          "median_ms": 158.1370865000622,
+          "min_ms": 156.2156979999827,
+          "reps": 10,
+          "peak_allocated_gb": 3.5234789848327637
+        },
+        "decode_64": {
+          "mean_ms": 1376.1524406000149,
+          "std_ms": 23.228219107322925,
+          "median_ms": 1373.3422020000603,
+          "min_ms": 1352.2907560000021,
+          "reps": 10,
+          "per_token_ms": 21.502381884375232,
+          "prompt_tokens": 512,
+          "peak_allocated_gb": 3.0590410232543945
+        },
+        "weights_allocated_gb": 2.8990068435668945
+      },
+      "compression_s": 44.977047793999986
+    },
+    "q1_b3": {
+      "latency": {
+        "batch": 1,
+        "unit": "ms",
+        "warmup": 3,
+        "prefill_512": {
+          "mean_ms": 40.55734180000172,
+          "std_ms": 0.42379467202522253,
+          "median_ms": 40.520996499992634,
+          "min_ms": 40.08136100003412,
+          "reps": 10,
+          "peak_allocated_gb": 3.0433764457702637
+        },
+        "prefill_2048": {
+          "mean_ms": 158.14647319999722,
+          "std_ms": 1.558705193651102,
+          "median_ms": 157.9711499999803,
+          "min_ms": 156.3390729999128,
+          "reps": 10,
+          "peak_allocated_gb": 3.5234789848327637
+        },
+        "decode_64": {
+          "mean_ms": 1363.164064099999,
+          "std_ms": 16.145413982953304,
+          "median_ms": 1359.1712824999718,
+          "min_ms": 1343.3853999999883,
+          "reps": 10,
+          "per_token_ms": 21.299438501562484,
+          "prompt_tokens": 512,
+          "peak_allocated_gb": 3.0590410232543945
+        },
+        "weights_allocated_gb": 2.8990068435668945
+      },
+      "compression_s": 44.59939761199996
+    },
+    "q2_b8": {
+      "latency": {
+        "batch": 1,
+        "unit": "ms",
+        "warmup": 3,
+        "prefill_512": {
+          "mean_ms": 41.759784000032596,
+          "std_ms": 0.46731600288506003,
+          "median_ms": 41.71071500002199,
+          "min_ms": 41.32146699998884,
+          "reps": 10,
+          "peak_allocated_gb": 3.0433764457702637
+        },
+        "prefill_2048": {
+          "mean_ms": 161.32120039999336,
+          "std_ms": 1.574868092943152,
+          "median_ms": 161.5069050000102,
+          "min_ms": 159.16637899999841,
+          "reps": 10,
+          "peak_allocated_gb": 3.5234789848327637
+        },
+        "decode_64": {
+          "mean_ms": 1391.653316699967,
+          "std_ms": 19.990808951544714,
+          "median_ms": 1391.9469080000226,
+          "min_ms": 1346.986933999915,
+          "reps": 10,
+          "per_token_ms": 21.744583073436985,
+          "prompt_tokens": 512,
+          "peak_allocated_gb": 3.0590410232543945
+        },
+        "weights_allocated_gb": 2.8990068435668945
+      },
+      "compression_s": 270.8417415470001
+    },
+    "q2_b4": {
+      "latency": {
+        "batch": 1,
+        "unit": "ms",
+        "warmup": 3,
+        "prefill_512": {
+          "mean_ms": 41.408215299952644,
+          "std_ms": 0.2408054745353776,
+          "median_ms": 41.30658700000822,
+          "min_ms": 41.07881799995994,
+          "reps": 10,
+          "peak_allocated_gb": 3.0433764457702637
+        },
+        "prefill_2048": {
+          "mean_ms": 159.8257068999601,
+          "std_ms": 1.103248010639145,
+          "median_ms": 159.38928499997473,
+          "min_ms": 158.46913299992593,
+          "reps": 10,
+          "peak_allocated_gb": 3.5234789848327637
+        },
+        "decode_64": {
+          "mean_ms": 1385.0708298999962,
+          "std_ms": 11.29092572310721,
+          "median_ms": 1383.9959405000855,
+          "min_ms": 1366.7576580000969,
+          "reps": 10,
+          "per_token_ms": 21.64173171718744,
+          "prompt_tokens": 512,
+          "peak_allocated_gb": 3.0590410232543945
+        },
+        "weights_allocated_gb": 2.8990068435668945
+      },
+      "compression_s": 268.794882444
+    },
+    "q2_b3": {
+      "latency": {
+        "batch": 1,
+        "unit": "ms",
+        "warmup": 3,
+        "prefill_512": {
+          "mean_ms": 41.53908409998621,
+          "std_ms": 0.2959422960103581,
+          "median_ms": 41.48216149997097,
+          "min_ms": 41.12026899997545,
+          "reps": 10,
+          "peak_allocated_gb": 3.0433764457702637
+        },
+        "prefill_2048": {
+          "mean_ms": 161.51480520002224,
+          "std_ms": 2.0238013401329202,
+          "median_ms": 160.85005150000597,
+          "min_ms": 159.24943100003475,
+          "reps": 10,
+          "peak_allocated_gb": 3.5234789848327637
+        },
+        "decode_64": {
+          "mean_ms": 1387.8591389999883,
+          "std_ms": 26.13242142152064,
+          "median_ms": 1380.207592500028,
+          "min_ms": 1365.706304000014,
+          "reps": 10,
+          "per_token_ms": 21.685299046874817,
+          "prompt_tokens": 512,
+          "peak_allocated_gb": 3.0590410232543945
+        },
+        "weights_allocated_gb": 2.8990068435668945
+      },
+      "compression_s": 269.614830428
+    },
+    "q3_b4": {
+      "latency": {
+        "batch": 1,
+        "unit": "ms",
+        "warmup": 3,
+        "prefill_512": {
+          "mean_ms": 42.124504399953366,
+          "std_ms": 0.38585452012180865,
+          "median_ms": 42.089537999800086,
+          "min_ms": 41.61233100012396,
+          "reps": 10,
+          "peak_allocated_gb": 3.0433764457702637
+        },
+        "prefill_2048": {
+          "mean_ms": 163.12240929992186,
+          "std_ms": 1.4338153675683731,
+          "median_ms": 163.23885449992304,
+          "min_ms": 160.91236200009007,
+          "reps": 10,
+          "peak_allocated_gb": 3.5234789848327637
+        },
+        "decode_64": {
+          "mean_ms": 1399.7221147000346,
+          "std_ms": 26.323933687740176,
+          "median_ms": 1406.584920000114,
+          "min_ms": 1349.4900010000492,
+          "reps": 10,
+          "per_token_ms": 21.87065804218804,
+          "prompt_tokens": 512,
+          "peak_allocated_gb": 3.0590410232543945
+        },
+        "weights_allocated_gb": 2.8990068435668945
+      },
+      "compression_s": 273.979032811
+    },
+    "q3_b3": {
+      "latency": {
+        "batch": 1,
+        "unit": "ms",
+        "warmup": 3,
+        "prefill_512": {
+          "mean_ms": 42.045260100030646,
+          "std_ms": 0.3413846308801236,
+          "median_ms": 41.840525499765135,
+          "min_ms": 41.809980000380165,
+          "reps": 10,
+          "peak_allocated_gb": 3.0433764457702637
+        },
+        "prefill_2048": {
+          "mean_ms": 161.2362526000652,
+          "std_ms": 2.9265911943319263,
+          "median_ms": 159.99093499999617,
+          "min_ms": 158.48880200019266,
+          "reps": 10,
+          "peak_allocated_gb": 3.5234789848327637
+        },
+        "decode_64": {
+          "mean_ms": 1386.2230414998976,
+          "std_ms": 22.226515322653796,
+          "median_ms": 1378.3332359998894,
+          "min_ms": 1363.1327570001304,
+          "reps": 10,
+          "per_token_ms": 21.6597350234359,
+          "prompt_tokens": 512,
+          "peak_allocated_gb": 3.0590410232543945
+        },
+        "weights_allocated_gb": 2.8990068435668945
+      },
+      "compression_s": 272.06906280999965
+    },
+    "base_repeat": {
+      "latency": {
+        "batch": 1,
+        "unit": "ms",
+        "warmup": 3,
+        "prefill_512": {
+          "mean_ms": 42.50883650011019,
+          "std_ms": 0.2691642048547219,
+          "median_ms": 42.41983050019371,
+          "min_ms": 42.222413000217784,
+          "reps": 10,
+          "peak_allocated_gb": 3.0433764457702637
+        },
+        "prefill_2048": {
+          "mean_ms": 161.33512980004525,
+          "std_ms": 2.9073814759970995,
+          "median_ms": 160.18072700012453,
+          "min_ms": 158.47962399993776,
+          "reps": 10,
+          "peak_allocated_gb": 3.5234789848327637
+        },
+        "decode_64": {
+          "mean_ms": 1378.5870941998382,
+          "std_ms": 6.15596595793997,
+          "median_ms": 1379.392652999968,
+          "min_ms": 1370.9907479997128,
+          "reps": 10,
+          "per_token_ms": 21.540423346872473,
+          "prompt_tokens": 512,
+          "peak_allocated_gb": 3.0590410232543945
+        },
+        "weights_allocated_gb": 2.8990068435668945
+      },
+      "compression_s": 0.0
+    }
+  },
+  "env": {
+    "python": "3.11.12",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.1",
+    "cuda": "12.8",
+    "gpu": "NVIDIA L4",
+    "huggingface_hub": "0.36.2",
+    "gpu_memory_gb": 22.1
+  }
+}

@@ -1,0 +1,25 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+[dist] exact_spec_original_gamma4.jsonl.gz: 3598 prefixes
+[dist] original_draft.jsonl.gz: 3917 prefixes
+[dist] original_draft_pure.jsonl.gz: 3648 prefixes
+[dist] student_off_policy_s6304.jsonl.gz: 3568 prefixes
+[dist] student_off_policy_s6305.jsonl.gz: 3486 prefixes
+[dist] student_on_policy_s6304.jsonl.gz: 3403 prefixes
+[dist] student_on_policy_s6305.jsonl.gz: 3710 prefixes
+[dist] teacher.jsonl.gz: 3855 prefixes
+[dist] teacher_pure.jsonl.gz: 3557 prefixes
+[dist] done
+`torch_dtype` is deprecated! Use `dtype` instead!
+[spec 0] primary rep 0 original gamma 2 done
+[spec 0] primary rep 0 original gamma 4 done
+[spec 0] primary rep 0 off_policy_s6304 gamma 2 done
+[spec 0] primary rep 0 off_policy_s6304 gamma 4 done
+[spec 0] primary rep 0 on_policy_s6304 gamma 2 done
+[spec 0] primary rep 0 on_policy_s6304 gamma 4 done
+[spec 0] primary rep 1 on_policy_s6304 gamma 4 done
+[spec 0] primary rep 1 on_policy_s6304 gamma 2 done
+[spec 0] primary rep 1 off_policy_s6304 gamma 4 done
+[spec 0] primary rep 1 off_policy_s6304 gamma 2 done
+[spec 0] primary rep 1 original gamma 4 done
+[spec 0] primary rep 1 original gamma 2 done
+[spec 0] done

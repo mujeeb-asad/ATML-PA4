@@ -1,0 +1,101 @@
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{lrrl|lrrl}
+    \toprule
+    Condition & $n$ & acc & $\Delta$acc (pp) & Condition & $n$ & acc & $\Delta$acc (pp) \\
+    \midrule
+    Base FP16 & 2000 & 50.30 &  & Q1 RTN 8 bit & 512 & 46.29 & $0.00$\ci{$-0.59$}{0.59} \\
+    Base FP16 & 512 & 46.29 &  & Q2 AWQ-style 8 bit & 512 & 46.09 & $-0.20$\ci{$-0.98$}{0.39} \\
+    P1 magnitude 25\% & 512 & 45.12 & $-1.17$\ci{$-3.52$}{0.98} & Q1 RTN 4 bit & 2000 & 48.95 & $-1.35$\ci{$-2.20$}{$-0.55$} \\
+    P2 Wanda 25\% & 512 & 46.48 & $+0.20$\ci{$-1.37$}{1.76} & Q2 AWQ-style 4 bit & 2000 & 49.50 & $-0.80$\ci{$-1.60$}{0.00} \\
+    P1 magnitude 50\% & 2000 & 32.45 & $-17.85$\ci{$-19.65$}{$-16.00$} & Q3 mixed 4 bit & 2000 & 49.35 & $-0.95$\ci{$-1.75$}{$-0.15$} \\
+    P2 Wanda 50\% & 2000 & 42.45 & $-7.85$\ci{$-9.25$}{$-6.50$} & Q1 RTN 3 bit & 2000 & 40.70 & $-9.60$\ci{$-11.05$}{$-8.15$} \\
+    P3 allocated 50\% & 2000 & 42.55 & $-7.75$\ci{$-9.15$}{$-6.40$} & Q2 AWQ-style 3 bit & 2000 & 44.55 & $-5.75$\ci{$-7.05$}{$-4.45$} \\
+    Wanda 2:4, 50\% & 512 & 34.77 & $-11.52$\ci{$-14.84$}{$-8.20$} & Q3 mixed 3 bit & 2000 & 44.55 & $-5.75$\ci{$-7.00$}{$-4.55$} \\
+    P1 magnitude 75\% & 512 & 27.54 & $-18.75$\ci{$-23.24$}{$-14.26$} & P3 $-$ P2, 50\% & 2000 &  & $+0.10$\ci{$-0.45$}{0.65} \\
+    P2 Wanda 75\% & 512 & 26.95 & $-19.34$\ci{$-23.63$}{$-15.23$} & P3 $-$ P2, 75\% & 512 &  & $+1.95$\ci{$-0.39$}{4.30} \\
+    P3 allocated 75\% & 512 & 28.91 & $-17.38$\ci{$-21.29$}{$-13.48$} & Q3 $-$ Q2, 4 bit / 3 bit & 2000 &  & $-0.15$\ci{$-0.70$}{0.40} / $0.00$\ci{$-1.05$}{1.05} \\
+    \bottomrule
+  \end{tabular}}
+  \caption{\textbf{Task 1: raw HellaSwag accuracy.} Zero-shot accuracy (\%, highest summed log-likelihood) on all 2,000 or the first 512 IDs; $\Delta$ (pp) against the base on the same subset, with 95\% paired bootstrap intervals over examples. The last three rows give adaptive minus uniform at matched budget. Sources: \file{summary\_table.csv}, \file{paired\_vs\_base.csv}, \file{adaptive\_vs\_uniform.csv}.}
+  \label{tab:t1acc}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \begin{tabular}{p{0.97\linewidth}}
+    \toprule
+    \textbf{Order 0} (validation row 1), activity ``Clean and jerk''. Context: ``A lady walks to a barbell. She bends down and grabs the pole. The lady \dots'' \\
+    Endings: (0) ``swings and lands in her arms.'' (1) ``pulls the barbell forward.'' (2) ``pulls a rope attached to the barbell.'' (3, \textbf{gold}) ``stands and lifts the weight over her head.'' \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{4pt}
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{lrrrrc}
+    \toprule
+    Configuration & Ending 0 & Ending 1 & Ending 2 & Ending 3 (gold) & Chosen \\
+    \midrule
+    Base FP16 & $-0.985$ & $-0.504$ & $-0.469$ & $\mathbf{-0.350}$ & 3 \\
+    Q2 AWQ-style 4 bit & $-0.970$ & $-0.587$ & $-0.440$ & $\mathbf{-0.361}$ & 3 \\
+    Q3 mixed 4 bit & $-0.948$ & $-0.582$ & $-0.480$ & $\mathbf{-0.348}$ & 3 \\
+    Q2 AWQ-style 3 bit & $-0.903$ & $-0.455$ & $\mathbf{-0.387}$ & $-0.440$ & 2 \\
+    Q3 mixed 3 bit & $-0.878$ & $-0.506$ & $-0.568$ & $\mathbf{-0.421}$ & 3 \\
+    P2 Wanda 50\% & $-0.838$ & $-0.455$ & $\mathbf{-0.385}$ & $-0.518$ & 2 \\
+    P3 allocated 50\% & $-0.835$ & $-0.458$ & $\mathbf{-0.415}$ & $-0.508$ & 2 \\
+    Wanda 2:4, 50\% & $-0.918$ & $-0.641$ & $\mathbf{-0.588}$ & $-0.739$ & 2 \\
+    P3 allocated 75\% & $-1.278$ & $-0.940$ & $\mathbf{-0.882}$ & $-1.079$ & 2 \\
+    \bottomrule
+  \end{tabular}
+  \caption{\textbf{Task 1: qualitative case, HellaSwag order 0.} One fixed input (top) and the length-normalised log-likelihood of each ending, the acc\_norm score, under nine configurations (bold: chosen). Orders 0 to 7 were fixed before any result. Sources: \file{qualitative\_cases.csv}, \file{hellaswag\_val\_ids.jsonl}.}
+  \label{tab:t1qual}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{c p{0.3\linewidth} p{0.2\linewidth} c p{0.24\linewidth}}
+    \toprule
+    Order (row) & Context excerpt & Gold ending excerpt & Base (margin) & Conditions choosing differently from base \\
+    \midrule
+    1 (7) & Sumo: ``A cartoon animation video is shown with people wandering around and rockets being shot. Two men \dots'' & (0) ``fight robots of evil and ends with a to be continued.'' & 2 (0.10) & P1, P2, P3 75\%: \textbf{0}; Q3 3 bit: 3 \\
+    2 (11) & Sharpening knives: ``\dots He then takes the knife and sharpens it against the wood piece. He \dots'' & (3) ``then notices a little black and green poisonous frog \dots'' & 0 (0.16) & Q1 3 bit, P2 75\%, P3 75\%: 2 \\
+    3 (12) & Sharpening knives: ``\dots He then notices a little black and green poisonous frog sitting next to him. The frog \dots'' & (2) ``then escapes and jumps away.'' & 1 (0.10) & P2 50\%: \textbf{2} \\
+    4 (13) & Sharpening knives: ``\dots The frog then escapes and jumps away. He \dots'' & (2) ``explains how the frog secretes a poisonous fluid \dots'' & \textbf{2} (0.17) & P2 75\%: 0 \\
+    5 (20) & Sharpening knives: ``\dots The man sharpens his knives using an electric tool. He \dots'' & (1) ``then continues cutting his onion.'' & 0 (0.15) & none \\
+    6 (23) & Having an ice cream: ``\dots The people in the restaurant laugh at the man and he wonders what they are doing. The man \dots'' & (3) ``gets up and walks away to the other room.'' & \textbf{3} (0.07) & Q1 4 bit: 0; P1 75\%: 1; P2, P3 75\%: 2 \\
+    7 (32) & Archery: ``A man in brown jacket is pulling out an arrow from the target board, \dots he fired his bows several times. The man \dots'' & (1) ``went to the target board and talked to the camera.'' & \textbf{1} (0.43) & none \\
+    \bottomrule
+  \end{tabular}
+  \caption{\textbf{Task 1: qualitative cases, HellaSwag orders 1 to 7.} Input and gold-ending excerpts, the base's acc\_norm choice with its top-two margin, and each condition choosing differently (bold: correct); unlisted conditions match the base. Sources: \file{qualitative\_cases.csv}, \file{hellaswag\_val\_ids.jsonl}.}
+  \label{tab:t1qual2}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{lrrrrrrr}
+    \toprule
+    Condition & Stored GB & Compress (s) & Compress peak GB & Prefill 512 (ms) & Prefill 2,048 (ms) & Decode 64 (ms) & Decode std \\
+    \midrule
+    Base FP16 & 3.09 (sparse 3.25) & n/a & n/a & 41.6 & 160.1 & 1,370 & 12 \\
+    P1 / P2 25\% & 2.60 & 53 / 51 & 9.29 & 40.3 / 41.1 & 157.6 / 159.4 & 1,382 / 1,364 & 14 / 4 \\
+    P1 / P2 / P3 50\% & 1.94 & 51 / 56 / 51 & 9.29 & 40.5 / 40.0 / 39.6 & 156.9 / 155.2 / 154.4 & 1,381 / 1,378 / 1,383 & 12 / 16 / 13 \\
+    Wanda 2:4 & 1.94 & 54 & 9.29 & 39.5 & 154.7 & 1,371 & 12 \\
+    P1 / P2 / P3 75\% & 1.29 & 50 / 53 / 52 & 9.29 & 39.6 / 38.9 / 38.8 & 154.6 / 152.1 / 151.4 & 1,378 / 1,382 / 1,400 & 5 / 18 / 17 \\
+    Q1 / Q2 8 bit & 1.81 & 49 / 281 & 6.91 / 6.96 & 41.1 / 41.8 & 159.2 / 161.3 & 1,366 / 1,392 & 19 / 20 \\
+    Q1 / Q2 / Q3 4 bit & 1.15 & 47 / 291 / 279 & 6.76 & 40.1 / 41.4 / 42.1 & 158.9 / 159.8 / 163.1 & 1,376 / 1,385 / 1,400 & 23 / 11 / 26 \\
+    Q1 / Q2 / Q3 3 bit & 0.99 & 48 / 283 / 283 & 6.76 & 40.6 / 41.5 / 42.0 & 158.1 / 161.5 / 161.2 & 1,363 / 1,388 / 1,386 & 16 / 26 / 22 \\
+    \bottomrule
+  \end{tabular}}
+  \caption{\textbf{Task 1: resources per condition.} Stored GB (sparse format for pruning, packed codes with metadata for quantisation), compression time and peak memory, and batch-1 latency (ms, mean of 10 timed repetitions; decode standard deviation), all dense FP16 on one L4 host. Peak inference memory is identical in every condition. Sources: \file{summary\_table.csv}, \file{latency\_same\_host.json}.}
+  \label{tab:t1res}
+\end{table}
+

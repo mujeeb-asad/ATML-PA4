@@ -1,0 +1,137 @@
+{
+  "prompts": [
+    "KV-2048-start-0-00",
+    "KV-2048-start-0-01",
+    "KV-2048-start-2-00",
+    "KV-2048-start-2-01",
+    "KV-2048-start-8-00",
+    "KV-2048-start-8-01",
+    "KV-2048-middle-0-00",
+    "KV-2048-middle-0-01",
+    "KV-2048-middle-2-00",
+    "KV-2048-middle-2-01",
+    "KV-2048-middle-8-00",
+    "KV-2048-middle-8-01",
+    "KV-2048-end-0-00",
+    "KV-2048-end-0-01",
+    "KV-2048-end-2-00",
+    "KV-2048-end-2-01",
+    "KV-2048-end-8-00",
+    "KV-2048-end-8-01",
+    "KV-4096-start-0-00",
+    "KV-4096-start-0-01",
+    "KV-4096-start-2-00",
+    "KV-4096-start-2-01",
+    "KV-4096-start-8-00",
+    "KV-4096-start-8-01",
+    "KV-4096-middle-0-00",
+    "KV-4096-middle-0-01",
+    "KV-4096-middle-2-00",
+    "KV-4096-middle-2-01",
+    "KV-4096-middle-8-00",
+    "KV-4096-middle-8-01",
+    "KV-4096-end-0-00",
+    "KV-4096-end-0-01",
+    "KV-4096-end-2-00",
+    "KV-4096-end-2-01",
+    "KV-4096-end-8-00",
+    "KV-4096-end-8-01"
+  ],
+  "per_cell": 2,
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "variants": {
+    "k_token_int4__v_fp16": [
+      [
+        4,
+        "feature",
+        64
+      ],
+      null
+    ],
+    "k_fp16__v_token_int4": [
+      null,
+      [
+        4,
+        "feature",
+        64
+      ]
+    ],
+    "k_token_int8__v_token_int4": [
+      [
+        8,
+        "feature",
+        64
+      ],
+      [
+        4,
+        "feature",
+        64
+      ]
+    ],
+    "k_token_int4_g32__v_token_int4": [
+      [
+        4,
+        "feature",
+        32
+      ],
+      [
+        4,
+        "feature",
+        64
+      ]
+    ],
+    "k_token_int4_g16__v_token_int4": [
+      [
+        4,
+        "feature",
+        16
+      ],
+      [
+        4,
+        "feature",
+        64
+      ]
+    ],
+    "k_channel_int4__v_fp16": [
+      [
+        4,
+        "token",
+        64
+      ],
+      null
+    ],
+    "k_token_int4_centered__v_token_int4": [
+      [
+        4,
+        "feature_centered",
+        64
+      ],
+      [
+        4,
+        "feature",
+        64
+      ]
+    ],
+    "k_token_int4_keep4fp16__v_token_int4": [
+      [
+        4,
+        "feature_keep4",
+        64
+      ],
+      [
+        4,
+        "feature",
+        64
+      ]
+    ]
+  },
+  "env": {
+    "python": "3.11.12",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.1",
+    "cuda": "12.8",
+    "gpu": "NVIDIA L4",
+    "huggingface_hub": "0.36.2",
+    "gpu_memory_gb": 22.1
+  }
+}

@@ -1,0 +1,11 @@
+dtype,request,status,backend,kernels
+float32,default (dispatched),ok,EFFICIENT_ATTENTION,"fmha_cutlassF_f32_aligned_64x64_rf_sm80(PyTorchMemEffAttention::AttentionKernel<float, cutlass::arch::Sm80, true, 64, 64, 64, true, true>::Params)"
+float32,forced FLASH_ATTENTION,unsupported: No available kernel. Aborting execution.,,
+float32,forced EFFICIENT_ATTENTION,ok,EFFICIENT_ATTENTION,
+float32,forced CUDNN_ATTENTION,unsupported: No available kernel. Aborting execution.,,
+float32,forced MATH,ok,MATH,
+float16,default (dispatched),ok,FLASH_ATTENTION,"void pytorch_flash::flash_fwd_kernel<Flash_fwd_kernel_traits<64, 128, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<64, 128, 128, 4, cutlass::half_t> >, false, true, false, false, true, true, false, false>(pytorch_flash::Flash_fwd_params)"
+float16,forced FLASH_ATTENTION,ok,FLASH_ATTENTION,
+float16,forced EFFICIENT_ATTENTION,ok,EFFICIENT_ATTENTION,
+float16,forced CUDNN_ATTENTION,ok,CUDNN_ATTENTION,
+float16,forced MATH,ok,MATH,

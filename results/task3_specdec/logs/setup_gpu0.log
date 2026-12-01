@@ -1,0 +1,14 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+[checks] {'id': 'GSM8K-0000', 'prompt_tokens': 94, 'split_prefill_target_max_abs_logprob': 0.03279304504394531, 'split_prefill_draft_max_abs_logprob': 0.04611968994140625, 'generated': 192, 'rounds': 47, 'rejections': 17, 'cache_consistency_max_abs_logprob': 0.015022993087768555, 'eos_last': False, 'no_token_after_eos': True}
+[checks] {'id': 'GSM8K-0001', 'prompt_tokens': 94, 'split_prefill_target_max_abs_logprob': 0.034748077392578125, 'split_prefill_draft_max_abs_logprob': 0.06064796447753906, 'generated': 192, 'rounds': 46, 'rejections': 15, 'cache_consistency_max_abs_logprob': 0.012935400009155273, 'eos_last': False, 'no_token_after_eos': True}
+[checks] {'id': 'GSM8K-0002', 'prompt_tokens': 92, 'split_prefill_target_max_abs_logprob': 0.04807281494140625, 'split_prefill_draft_max_abs_logprob': 0.041964054107666016, 'generated': 192, 'rounds': 53, 'rejections': 23, 'cache_consistency_max_abs_logprob': 0.0207216739654541, 'eos_last': False, 'no_token_after_eos': True}
+[checks] {'id': 'GSM8K-0003', 'prompt_tokens': 67, 'split_prefill_target_max_abs_logprob': 0.043720245361328125, 'split_prefill_draft_max_abs_logprob': 0.05293846130371094, 'generated': 192, 'rounds': 43, 'rejections': 9, 'cache_consistency_max_abs_logprob': 0.014677047729492188, 'eos_last': False, 'no_token_after_eos': True}
+[checks] {'id': 'GSM8K-0004', 'prompt_tokens': 122, 'split_prefill_target_max_abs_logprob': 0.028718948364257812, 'split_prefill_draft_max_abs_logprob': 0.047943115234375, 'generated': 192, 'rounds': 49, 'rejections': 21, 'cache_consistency_max_abs_logprob': 0.030533313751220703, 'eos_last': False, 'no_token_after_eos': True}
+[checks] {'id': 'GSM8K-0005', 'prompt_tokens': 73, 'split_prefill_target_max_abs_logprob': 0.0355377197265625, 'split_prefill_draft_max_abs_logprob': 0.0424041748046875, 'generated': 177, 'rounds': 40, 'rejections': 7, 'cache_consistency_max_abs_logprob': 0.015496253967285156, 'eos_last': True, 'no_token_after_eos': True}
+[checks] tokenizers {'ids_equal': True, 'chat_text_equal': True, 'chat_ids_equal': True}
+`torch_dtype` is deprecated! Use `dtype` instead!
+[pool] shard 0 math: 250 responses
+[pool] shard 0 short: 150 responses
+[pool] shard 0 done
+`torch_dtype` is deprecated! Use `dtype` instead!
+[banks] reference done

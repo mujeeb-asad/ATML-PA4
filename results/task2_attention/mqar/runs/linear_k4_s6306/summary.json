@@ -1,0 +1,23 @@
+{
+  "run": "linear_k4",
+  "seed": 6306,
+  "attn": "linear",
+  "k": 4,
+  "regime": "mixed",
+  "params": 436800,
+  "updates": 4500,
+  "train_seconds": 133.04448811699865,
+  "wall_seconds_incl_dev_eval": 138.04049478899998,
+  "ms_per_update": 29.56544180377748,
+  "peak_allocated_mb": 3319.7001953125,
+  "final_train_loss": 0.009144321496132762,
+  "env": {
+    "python": "3.11.12",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.1",
+    "cuda": "12.8",
+    "gpu": "NVIDIA L4",
+    "huggingface_hub": "0.36.2",
+    "gpu_memory_gb": 22.1
+  }
+}

@@ -1,0 +1,105 @@
+base_config: configs/base.yaml
+
+# model -> the pretrained base checkpoint (not instruct), fp16, sdpa attention. the commit is read from the revision
+# lock under the key below, so every condition loads the same snapshot
+model: Qwen/Qwen2.5-1.5B
+revision_key: model_base
+projections: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]   # the eligible matrices of every block
+
+# supplied data, prepared by `python datasets/scripts/setup_data.py --public`
+data_dir: datasets/data/public_locked
+calibration_file: c4_calibration_locked.jsonl.gz      # 128 x 512 c4 train -> wanda, awq and every sensitivity probe
+development_file: c4_development_locked.jsonl.gz      # 32 x 512 c4 train -> p3 / q3 candidate selection only
+ppl_suites:
+  wikitext2: wikitext2_test_windows_locked.jsonl.gz   # 50,000 scored tokens
+  c4: c4_validation_windows_locked.jsonl.gz           # 50,000 scored tokens, c4 validation split
+hellaswag_file: hellaswag_val_locked.jsonl.gz         # 2,000 fixed validation examples
+hellaswag_diagnostic: 512                             # the first 512 -> paired subset for the non-headline conditions
+
+# throughput settings, not fixed by the manual and identical for every condition. they change speed and memory of
+# the evaluation passes only (results agree up to fp16 rounding of a different batch shape). sized for the l4's 24 gb
+# from a full-batch probe -> weights 2.9 gb, scoring 32 x 512 peaked at 26.0 gb and the longest 128 hellaswag sequences
+# at 27.6 gb (the full-vocabulary logits dominate and scale with the batch), so both batches are halved. the wanda
+# pass (9.3 gb) and awq pass (6.8 gb) at calib_chunk 32 fit as they are
+# measured on the l4 at 16 / 64 (task1_compression/memory_probe.py): 14.5 gb scoring, 15.2 gb hellaswag (allocated)
+calib_chunk: 32          # sequences per decoder-layer forward in the layer-by-layer calibration passes
+nll_batch: 16            # sequences per forward when scoring calibration / development / perplexity windows
+hellaswag_batch: 64      # context+ending sequences per forward
+token_chunk: 16384       # calibration tokens per matmul when measuring output errors and awq losses
+
+# shared resource measurements (batch 1, same random prompt ids for every condition)
+latency_prompt_lengths: [512, 2048]   # prefill
+decode_prompt_length: 512             # the prompt the 64-token decode continues from
+decode_tokens: 64
+latency_warmup: 3
+latency_reps: 10                      # manual: at least five warmed-up repetitions
+
+# quantizer, identical for q1 / q2 / q3 -> asymmetric min/max per group of 128 input columns, round half to even,
+# fp16 scale + uint8 zero-point per group (3 bytes of metadata), payload bit-packed
+group_size: 128
+scale_bytes: 2
+zero_bytes: 1
+
+# awq-style search -> s = mean|x|^alpha over the calibration tokens, normalised by sqrt(max * min), alpha on this grid,
+# alpha = 0 is s = 1 (plain round-to-nearest), so the search can only lower the calibration loss relative to q1
+awq_grid: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+
+# p3 -> nonuniform wanda. allocation unit = a whole transformer block (all seven projections share its sparsity).
+# u_l = minmax(sensitivity_l), then a rule (task1_compression/allocate.py), clipped to the bounds and shifted so the
+# eligible zeros equal the uniform p2 count exactly. picked by development nll, design below
+p3:
+  targets: [0.50, 0.75]
+  bounds: [0.10, 0.85]
+  measures: [block_influence, isolated_loss]   # 1 - cos(block in, block out) on the dense model (shortgpt) /
+                                               # calibration nll increase when only that block is wanda-pruned
+  rules:
+    # round 1 grids were lambda {0.04, 0.08, 0.12} and T {1, 2, 4}. at S = 0.75 both best values sat on a grid edge
+    # (lambda 0.12, T 1), so round 2 extended both grids past that edge, at both targets (development data only)
+    linear: [0.04, 0.08, 0.12, 0.16, 0.20]     # owl's rule, lambda -> s_l = S - lambda * (2 u_l - 1), spread 2 lambda
+    temperature: [0.5, 0.75, 1, 2, 4]          # T -> kept fraction proportional to exp(u_l / T), spread ~ (1 - S) / T
+  # sequential -> stage 1: both measures under linear, per target the measure with the lower best development nll
+  # wins; stage 2: the winner under temperature (3 cells). factorial -> all 4 cells. scored cells are cached, so
+  # switching to factorial later only adds the missing cell
+  # round 3 -> design switched to factorial (development data only): the stage 1 gaps between the measures were inside
+  # the 95% paired-bootstrap ci at both targets, so the skipped cells were filled in (7 candidates)
+  design: factorial
+  owl_m_diagnostic: [3, 5, 7, 10]   # owl outlier ratios (scores above m x the block mean), saved as a diagnostic only
+
+# q3 -> mixed-precision awq. allocation unit = one projection. bits minimise the summed sensitivity under the packed
+# byte budget of q2 at the given uniform width (lagrangian sweep + greedy fill). candidates = each measure, picked by
+# development nll
+q3:
+  budgets: [4, 3]
+  bits: [2, 3, 4, 8]
+  measures: [isolated_loss, output_error]   # isolated calibration nll increase / relative output error of the unit
+
+bootstrap_resamples: 10000
+
+# every reported condition. hellaswag: full -> all 2,000, diagnostic -> the first 512
+conditions:
+  base:    {method: none,        hellaswag: full}
+  p1_s25:  {method: magnitude,   sparsity: 0.25, hellaswag: diagnostic}
+  p1_s50:  {method: magnitude,   sparsity: 0.50, hellaswag: full}
+  p1_s75:  {method: magnitude,   sparsity: 0.75, hellaswag: diagnostic}
+  p2_s25:  {method: wanda,       sparsity: 0.25, hellaswag: diagnostic}
+  p2_s50:  {method: wanda,       sparsity: 0.50, hellaswag: full}
+  p2_s75:  {method: wanda,       sparsity: 0.75, hellaswag: diagnostic}
+  p3_s50:  {method: wanda_alloc, sparsity: 0.50, hellaswag: full}
+  p3_s75:  {method: wanda_alloc, sparsity: 0.75, hellaswag: diagnostic}
+  p2_24:   {method: wanda_24,    sparsity: 0.50, hellaswag: diagnostic}
+  q1_b8:   {method: rtn,         bits: 8, hellaswag: diagnostic}
+  q1_b4:   {method: rtn,         bits: 4, hellaswag: full}
+  q1_b3:   {method: rtn,         bits: 3, hellaswag: full}
+  q2_b8:   {method: awq,         bits: 8, hellaswag: diagnostic}
+  q2_b4:   {method: awq,         bits: 4, hellaswag: full}
+  q2_b3:   {method: awq,         bits: 3, hellaswag: full}
+  q3_b4:   {method: awq_mixed,   budget: 4, hellaswag: full}
+  q3_b3:   {method: awq_mixed,   budget: 3, hellaswag: full}
+
+# smoke-test limits (null -> the full sets). only run_modal.py --smoke sets them
+limit_calibration: null
+limit_development: null
+limit_windows: null
+limit_hellaswag: null
+
+results_dir: results/task1_compression

@@ -1,0 +1,27 @@
+{
+  "teacher_pure": {
+    "records": 3557,
+    "seconds": 31.277401544999975
+  },
+  "teacher": {
+    "records": 3855,
+    "seconds": 36.42525329499995
+  },
+  "original_draft_pure": {
+    "records": 3648,
+    "seconds": 22.79119669299996
+  },
+  "original_draft": {
+    "records": 3917,
+    "seconds": 29.10575072300003
+  },
+  "env": {
+    "python": "3.13.16",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "cuda": "12.6",
+    "gpu": "Tesla T4",
+    "huggingface_hub": "0.36.2",
+    "gpu_memory_gb": 14.6
+  }
+}

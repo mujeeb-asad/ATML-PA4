@@ -1,0 +1,14 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+[pool] shard 1 math: 250 responses
+[pool] shard 1 short: 150 responses
+[pool] shard 1 done
+[toy] exact, gamma 2: chi2 27.4, p 0.3903
+[toy] wrong residual (p), gamma 2: chi2 18785.8, p 0
+[toy] exact, gamma 1: chi2 29.6, p 0.2832
+[toy] exact, gamma 4, length 4: chi2 81.1, p 0.4441
+[toy] wrong residual (p), gamma 4, length 4: chi2 28563.4, p 0
+[toy] exact, draft = target, gamma 2: chi2 23.3, p 0.6157
+[toy] eos: chi2 10.2, p 0.7464
+[toy] required checks pass
+`torch_dtype` is deprecated! Use `dtype` instead!
+[banks] spec done

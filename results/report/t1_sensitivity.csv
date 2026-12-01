@@ -1,0 +1,11 @@
+what,spearman,n,sum_probes,actual,ratio
+"p3 block influence vs isolated loss, s = 0.5",0.16365626710454295,28.0,,,
+"p3 block influence vs isolated loss, s = 0.75",0.4466338259441708,28.0,,,
+"q3 isolated loss vs output error, 2 bits",0.21847014479356758,196.0,,,
+"q3 isolated loss vs output error, 3 bits",0.22755141884946095,196.0,,,
+"q3 isolated loss vs output error, 4 bits",0.20022790842225216,196.0,,,
+"q3 isolated loss vs output error, 8 bits",-0.17710715680258832,196.0,,,
+uniform wanda 0.5: sum of isolated block probes / actual calibration nll change,,,0.24180059806261311,0.28147300554422205,0.8590543082278772
+uniform wanda 0.75: sum of isolated block probes / actual calibration nll change,,,1.7401967360202775,4.5822228665714695,0.3797713002384659
+uniform awq 4 bits: sum of isolated projection probes / actual calibration nll change,,,0.051568508539662855,0.04998356271414073,1.031709340820432
+uniform awq 3 bits: sum of isolated projection probes / actual calibration nll change,,,0.2220349761014892,0.289730374553411,0.7663503574443405

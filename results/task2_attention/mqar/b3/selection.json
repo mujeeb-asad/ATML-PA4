@@ -1,0 +1,67 @@
+{
+  "rule": "highest mean over seeds 6304, 6305, 6306 of development accuracy on (K = 16, mixed) at update 4,500; ties -> the earlier switch",
+  "candidates": [
+    {
+      "run": "b3_sw1000",
+      "switch": 1000,
+      "seed": 6304,
+      "dev_acc": 0.921142578125
+    },
+    {
+      "run": "b3_sw1000",
+      "switch": 1000,
+      "seed": 6305,
+      "dev_acc": 0.92431640625
+    },
+    {
+      "run": "b3_sw1000",
+      "switch": 1000,
+      "seed": 6306,
+      "dev_acc": 0.920654296875
+    },
+    {
+      "run": "b3_sw2000",
+      "switch": 2000,
+      "seed": 6304,
+      "dev_acc": 0.90478515625
+    },
+    {
+      "run": "b3_sw2000",
+      "switch": 2000,
+      "seed": 6305,
+      "dev_acc": 0.91064453125
+    },
+    {
+      "run": "b3_sw2000",
+      "switch": 2000,
+      "seed": 6306,
+      "dev_acc": 0.90771484375
+    },
+    {
+      "run": "b3_sw3000",
+      "switch": 3000,
+      "seed": 6304,
+      "dev_acc": 0.818603515625
+    },
+    {
+      "run": "b3_sw3000",
+      "switch": 3000,
+      "seed": 6305,
+      "dev_acc": 0.888427734375
+    },
+    {
+      "run": "b3_sw3000",
+      "switch": 3000,
+      "seed": 6306,
+      "dev_acc": 0.806640625
+    }
+  ],
+  "mean_dev_acc": {
+    "1000": 0.9220377604166666,
+    "2000": 0.90771484375,
+    "3000": 0.837890625
+  },
+  "selected_switch": 1000,
+  "selected_run": "b3_sw1000",
+  "written_utc": "2026-11-30T23:47:36.928089+00:00"
+}

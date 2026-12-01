@@ -1,0 +1,60 @@
+base_config: configs/base.yaml
+
+results_dir: results/task3_specdec
+outputs_dir: outputs/task3            # adapters and merged drafts (not committed)
+
+# models (commits from the revision lock written by setup_data.py)
+target: Qwen/Qwen2.5-1.5B-Instruct
+target_rev_key: model_target
+draft: Qwen/Qwen2.5-0.5B-Instruct
+draft_rev_key: model_draft
+
+# data
+gsm8k_train: datasets/data/public_locked/gsm8k_train_locked.jsonl.gz   # 500 supplied training ids
+gsm8k_test: datasets/data/public_locked/gsm8k_test_locked.jsonl.gz     # 60 supplied test ids
+short_train: datasets/data/short_form/short_train.jsonl                # 300 (template families 0, 1, 2)
+short_test: datasets/data/short_form/short_test.jsonl                  # 60 (30 familiar, 30 shifted templates)
+
+# ---- sampler validation (step 1) ----
+toy:
+  samples: 100000
+  target_init: [0.5, 0.3, 0.2]
+  target_trans: [[0.6, 0.3, 0.1], [0.2, 0.5, 0.3], [0.3, 0.3, 0.4]]
+  draft_init: [0.2, 0.3, 0.5]
+  draft_trans: [[0.2, 0.3, 0.5], [0.5, 0.2, 0.3], [0.1, 0.6, 0.3]]
+check_prompts: 6                      # real-model split-prefill / cache-consistency checks on the first n test prompts
+
+# ---- distillation (steps 3, 4), fixed by the manual ----
+seeds: [6304, 6305]
+methods: [off_policy, on_policy]
+quota: {math: 30000, short: 10000}    # teacher-scored response tokens per method per seed
+caps: {math: 192, short: 32}          # response caps, temperature 1, top-p 1
+update_tokens: 256                    # one optimizer update per 256 teacher-scored tokens (short final update)
+lr: 3.0e-4
+weight_decay: 0.01
+adam_betas: [0.9, 0.999]
+clip: 1.0
+lora_r: 8
+lora_alpha: 16
+lora_targets: [q_proj, k_proj, v_proj, o_proj]
+pool_batch: 32                        # batched teacher-pool generation (sampling, no effect on the per-sequence law)
+
+# ---- evaluation (steps 2, 5, 6, 7) ----
+gammas: [2, 4]
+reps: 2
+speed_cap: 64                         # primary eos-aware speed benchmark
+throughput_prompts: 24                # first 24 gsm8k test prompts, fixed 64 tokens ignoring eos (timing only)
+quality_caps: {math: 512, short: 32}  # standalone answer-quality evaluation
+quality_batch: 30                     # batched sampling for the answer-quality evaluation (not timed)
+bank_cap: 192                         # own-student / speculative bank responses
+bank_batch: 30
+bank_variants: [pure, staff]           # reference banks: plain temperature-1 law / the staff script's settings
+bank_bins: [[1, 16, 8], [17, 32, 8], [33, 64, 16], [65, 192, 16]]   # (first, last, positions) as the staff banks
+cost_lengths: [128, 256, 512]         # isolated draft / target decode-step cost at these prompt lengths
+cost_warmup: 3
+cost_reps: 20
+unmerged_prompts: 24                  # unmerged-adapter wrapper timing (one draft, gamma 4)
+bootstrap_resamples: 10000
+
+limit_test: null                      # smoke only
+limit_quota: null                     # smoke only -> {math: .., short: ..}

@@ -1,0 +1,17 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+[accuracy] target done
+[accuracy] original done
+[accuracy] off_policy_s6304 done
+[accuracy] on_policy_s6304 done
+[accuracy] off_policy_s6305 done
+[accuracy] on_policy_s6305 done
+`torch_dtype` is deprecated! Use `dtype` instead!
+[spec 1] primary rep 0 off_policy_s6305 gamma 2 done
+[spec 1] primary rep 0 off_policy_s6305 gamma 4 done
+[spec 1] primary rep 0 on_policy_s6305 gamma 2 done
+[spec 1] primary rep 0 on_policy_s6305 gamma 4 done
+[spec 1] primary rep 1 on_policy_s6305 gamma 4 done
+[spec 1] primary rep 1 on_policy_s6305 gamma 2 done
+[spec 1] primary rep 1 off_policy_s6305 gamma 4 done
+[spec 1] primary rep 1 off_policy_s6305 gamma 2 done
+[spec 1] done

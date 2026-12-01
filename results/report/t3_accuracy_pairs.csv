@@ -1,0 +1,16 @@
+model,minus,workload,prompts,diff_pp,lo_pp,hi_pp
+off_policy_s6304,original draft,math,60,-6.666666666666667,-13.333333333333334,0.0
+off_policy_s6304,original draft,short_familiar,30,5.0,0.0,13.333333333333334
+off_policy_s6304,original draft,short_shifted,30,1.6666666666666667,-3.3333333333333335,6.708333333332726
+off_policy_s6305,original draft,math,60,-1.6666666666666667,-10.833333333333334,7.5
+off_policy_s6305,original draft,short_familiar,30,1.6666666666666667,0.0,5.0
+off_policy_s6305,original draft,short_shifted,30,5.0,-1.6666666666666667,11.666666666666666
+on_policy_s6304,original draft,math,60,-3.3333333333333335,-11.68749999999998,5.833333333333333
+on_policy_s6304,original draft,short_familiar,30,0.0,0.0,0.0
+on_policy_s6304,original draft,short_shifted,30,5.0,-1.6666666666666667,11.666666666666666
+on_policy_s6305,original draft,math,60,-18.333333333333332,-28.333333333333332,-9.166666666666666
+on_policy_s6305,original draft,short_familiar,30,1.6666666666666667,0.0,5.0
+on_policy_s6305,original draft,short_shifted,30,0.0,-5.0,5.0
+target,original draft,math,60,32.5,22.5,43.333333333333336
+target,original draft,short_familiar,30,8.333333333333332,1.6666666666666667,16.666666666666664
+target,original draft,short_shifted,30,-10.0,-20.0,1.6666666666666667

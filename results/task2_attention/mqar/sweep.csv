@@ -1,0 +1,17 @@
+T,method,batch,heads,head_dim,dtype,materialises,status,mean_ms,std_ms,reps,peak_extra_mb
+256,dense,8,4,32,float32,none (fused causal sdpa),ok,0.0874675065279007,0.015409700572490692,10,1.0
+256,window,8,4,32,float32,"boolean mask [H, T, T] = 262144 bytes",ok,0.3131972849369049,0.03949933126568794,10,2.0625
+256,local_dilated,8,4,32,float32,"boolean mask [H, T, T] = 262144 bytes",ok,0.47741764783859253,0.025067847222089767,10,2.25
+256,linear,8,4,32,float32,"prefix tensor [B, H, T, d, d] fp32 = 33554432 bytes",ok,0.6315504312515259,0.027767471969127655,10,66.0
+1024,dense,8,4,32,float32,none (fused causal sdpa),ok,0.48286595940589905,0.008114105090498924,10,4.0
+1024,window,8,4,32,float32,"boolean mask [H, T, T] = 4194304 bytes",ok,1.0398786067962646,0.01408722996711731,10,21.0
+1024,local_dilated,8,4,32,float32,"boolean mask [H, T, T] = 4194304 bytes",ok,1.2277514934539795,0.012945879250764847,10,24.0
+1024,linear,8,4,32,float32,"prefix tensor [B, H, T, d, d] fp32 = 134217728 bytes",ok,2.8757269382476807,0.01715393178164959,10,264.0
+4096,dense,8,4,32,float32,none (fused causal sdpa),ok,7.465473175048828,0.6224492192268372,10,16.0
+4096,window,8,4,32,float32,"boolean mask [H, T, T] = 67108864 bytes",ok,20.115266799926758,0.11553695052862167,10,288.0
+4096,local_dilated,8,4,32,float32,"boolean mask [H, T, T] = 67108864 bytes",ok,23.782272338867188,0.5408167243003845,10,336.0
+4096,linear,8,4,32,float32,"prefix tensor [B, H, T, d, d] fp32 = 536870912 bytes",ok,11.700173377990723,0.06355615705251694,10,1056.0
+8192,dense,8,4,32,float32,none (fused causal sdpa),ok,31.999914169311523,0.8209479451179504,10,32.0
+8192,window,8,4,32,float32,"boolean mask [H, T, T] = 268435456 bytes",ok,81.00270080566406,1.7679208517074585,10,1120.0
+8192,local_dilated,8,4,32,float32,"boolean mask [H, T, T] = 268435456 bytes",ok,96.00993347167969,0.6462482213973999,10,1312.0
+8192,linear,8,4,32,float32,"prefix tensor [B, H, T, d, d] fp32 = 1073741824 bytes",ok,23.825138092041016,0.10289595276117325,10,2112.0

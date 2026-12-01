@@ -1,0 +1,5 @@
+adaptive,uniform,quantity,adaptive_value,uniform_value,difference,within_budget
+p3_s50,p2_s50,eligible zeros,655097856,655097856,0,True
+p3_s75,p2_s75,eligible zeros,982646784,982646784,0,True
+q3_b4,q2_b4,packed total bytes,1152744448,1152842752,-98304,True
+q3_b3,q2_b3,packed total bytes,989068288,989068288,0,True

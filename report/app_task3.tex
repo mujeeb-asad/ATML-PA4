@@ -1,0 +1,128 @@
+%task 3 floats (appendix.tex provides the heading)
+
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{cccc@{\hskip 10pt}cccc@{\hskip 10pt}cccc}
+    \toprule
+    seq. & $p_T$ & exact & wrong & seq. & $p_T$ & exact & wrong & seq. & $p_T$ & exact & wrong \\
+    \midrule
+    000 & 0.1800 & 0.1804 & 0.0914 & 100 & 0.0360 & 0.0358 & 0.0608 & 200 & 0.0360 & 0.0360 & 0.0293 \\
+    001 & 0.0900 & 0.0908 & 0.0456 & 101 & 0.0180 & 0.0177 & 0.0300 & 201 & 0.0180 & 0.0173 & 0.0144 \\
+    002 & 0.0300 & 0.0298 & 0.0152 & 102 & 0.0060 & 0.0060 & 0.0101 & 202 & 0.0060 & 0.0059 & 0.0050 \\
+    010 & 0.0300 & 0.0296 & 0.0298 & 110 & 0.0300 & 0.0301 & 0.0266 & 210 & 0.0120 & 0.0118 & 0.0200 \\
+    011 & 0.0750 & 0.0746 & 0.0732 & 111 & 0.0750 & 0.0748 & 0.0689 & 211 & 0.0300 & 0.0292 & 0.0503 \\
+    012 & 0.0450 & 0.0456 & 0.0441 & 112 & 0.0450 & 0.0439 & 0.0412 & 212 & 0.0180 & 0.0177 & 0.0309 \\
+    020 & 0.0150 & 0.0151 & 0.0152 & 120 & 0.0270 & 0.0260 & 0.0455 & 220 & 0.0240 & 0.0245 & 0.0335 \\
+    021 & 0.0150 & 0.0150 & 0.0143 & 121 & 0.0270 & 0.0278 & 0.0447 & 221 & 0.0240 & 0.0252 & 0.0339 \\
+    022 & 0.0200 & 0.0201 & 0.0200 & 122 & 0.0360 & 0.0371 & 0.0622 & 222 & 0.0320 & 0.0320 & 0.0439 \\
+    \bottomrule
+  \end{tabular}
+  \caption{\textbf{Task 3: Joint-sequence probabilities of the required toy check.} Exact target probability $p_T$ of each length-3 sequence against empirical frequencies over 100,000 sequences ($\gamma=2$) from the exact sampler and from a sampler that replaces the residual with $p$. Sources: \file{sampler\_checks/toy\_joint.csv}.}
+  \label{tab:t3joint}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{2.5pt}
+  \begin{tabular}{lccccr}
+    \toprule
+    Bank (producing checkpoint) & $1-\mathrm{TV}$ & $D_{\mathrm{KL}}(p\|q)$ & $D_{\mathrm{KL}}(q\|p)$ & greedy agreement & prefixes \\
+    \midrule
+    teacher, pure & 0.880 / 0.885 / 0.875 & 0.185 / 0.159 / 0.163 & 0.215 / 0.206 / 0.245 & 0.886 / 0.894 / 0.894 & 3,557 \\
+    teacher, staff & 0.856 / 0.860 / 0.850 & 0.234 / 0.205 / 0.206 & 0.255 / 0.245 / 0.286 & 0.861 / 0.866 / 0.863 & 3,855 \\
+    original draft, pure & 0.873 / 0.880 / 0.873 & 0.206 / 0.174 / 0.171 & 0.215 / 0.201 / 0.231 & 0.877 / 0.883 / 0.883 & 3,648 \\
+    original draft, staff & 0.823 / 0.833 / 0.827 & 0.315 / 0.268 / 0.253 & 0.305 / 0.283 / 0.308 & 0.823 / 0.833 / 0.832 & 3,917 \\
+    exact spec., original, $\gamma=4$ & 0.881 / 0.888 / 0.878 & 0.183 / 0.154 / 0.158 & 0.217 / 0.204 / 0.242 & 0.885 / 0.897 / 0.895 & 3,598 \\
+    student off-policy 6304 & 0.858 / 0.867 / 0.860 & 0.237 / 0.200 / 0.192 & 0.252 / 0.229 / 0.259 & 0.863 / 0.871 / 0.871 & 3,568 \\
+    student off-policy 6305 & 0.864 / 0.873 / 0.866 & 0.230 / 0.188 / 0.180 & 0.230 / 0.209 / 0.239 & 0.869 / 0.877 / 0.877 & 3,486 \\
+    student on-policy 6304 & 0.854 / 0.860 / 0.852 & 0.244 / 0.211 / 0.205 & 0.262 / 0.247 / 0.274 & 0.860 / 0.863 / 0.867 & 3,403 \\
+    student on-policy 6305 & 0.838 / 0.848 / 0.842 & 0.273 / 0.231 / 0.219 & 0.266 / 0.242 / 0.265 & 0.846 / 0.853 / 0.852 & 3,710 \\
+    \bottomrule
+  \end{tabular}
+  \caption{\textbf{Task 3: Common-prefix metrics by bank.} Original / off-policy / on-policy drafts (seeds pooled), token-weighted over each bank's saved prefixes, which every draft shares. Staff banks keep the repetition penalty of 1.1; all others sample at plain temperature 1. Sources: \file{dist\_summary.csv}.}
+  \label{tab:t3banks}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{llccccc}
+    \toprule
+    Workload & positions & original & off 6304 & off 6305 & on 6304 & on 6305 \\
+    \midrule
+    math & 1 to 16 & 0.881 & 0.889 & 0.888 & 0.892 & 0.881 \\
+     & 17 to 32 & 0.870 & 0.870 & 0.864 & 0.866 & 0.853 \\
+     & 33 to 64 & 0.892 & 0.889 & 0.888 & 0.883 & 0.866 \\
+     & 65 to 192 & 0.917 & 0.913 & 0.916 & 0.906 & 0.893 \\
+    familiar short & 1 to 16 & 0.864 & 0.944 & 0.944 & 0.934 & 0.937 \\
+     & 17 to 32 & 0.730 & 0.804 & 0.808 & 0.808 & 0.790 \\
+     & 33 to 64 & 0.849 & 0.858 & 0.854 & 0.859 & 0.839 \\
+    shifted short & 1 to 16 & 0.851 & 0.846 & 0.846 & 0.840 & 0.846 \\
+     & 17 to 32 & 0.728 & 0.744 & 0.740 & 0.729 & 0.728 \\
+     & 33 to 64 & 0.767 & 0.776 & 0.769 & 0.772 & 0.765 \\
+     & 65 to 192 & 0.832 & 0.847 & 0.847 & 0.845 & 0.838 \\
+    \bottomrule
+  \end{tabular}
+  \caption{\textbf{Task 3: Expected acceptance by workload and response position.} Pure teacher bank, token-weighted, per draft and seed; bins hold 50 to 960 prefixes. Sources: \file{dist\_summary.csv}.}
+  \label{tab:t3pos}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{lcccccccc}
+    \toprule
+    & \multicolumn{3}{c}{GSM8K (cap 512)} & \multicolumn{2}{c}{familiar (cap 32)} & \multicolumn{3}{c}{shifted (cap 32)} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-9}
+    Model & acc. & truncated & tokens & acc.\ $=$ format & truncated & acc. & format & truncated \\
+    \midrule
+    target & 0.642 & 0.050 & 279.5 & 0.417 & 0.250 & 0.667 & 0.667 & 0.067 \\
+    original draft & 0.317 & 0.125 & 323.5 & 0.333 & 0.417 & 0.767 & 0.800 & 0.000 \\
+    off-policy 6304 & 0.250 & 0.133 & 301.4 & 0.383 & 0.250 & 0.783 & 0.833 & 0.017 \\
+    off-policy 6305 & 0.300 & 0.133 & 309.8 & 0.350 & 0.233 & 0.817 & 0.850 & 0.033 \\
+    on-policy 6304 & 0.283 & 0.167 & 299.8 & 0.333 & 0.200 & 0.817 & 0.867 & 0.017 \\
+    on-policy 6305 & 0.133 & 0.425 & 375.0 & 0.350 & 0.267 & 0.767 & 0.817 & 0.017 \\
+    \bottomrule
+  \end{tabular}
+  \caption{\textbf{Task 3: Standalone answer quality.} Fraction correct, truncated and format-compliant at temperature 1 over two repetitions (120 math and 60 per short-form workload); GSM8K uses the last boxed answer, otherwise the last number. Sources: \file{accuracy\_summary.csv}.}
+  \label{tab:t3acc}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{p{0.15\linewidth}lcccp{0.38\linewidth}}
+    \toprule
+    Prompt (gold) & Model & answer & correct & tokens & output excerpt \\
+    \midrule
+    GSM8K-0000 (18) & target & 18 & yes & 321 & \dots Janet makes \textbackslash boxed\{18\} dollars every day at the farmers' market. \\
+     & original draft & 26 & no & 512 (cut) & \dots would be approximately: \textbackslash boxed\{26 \textbackslash text \\
+     & off 6304 & 28 & no & 512 (cut) & \dots Janet makes \textbackslash boxed\{28\} dollars per day at the \\
+     & off 6305 & 320 & no & 480 & \dots \textbackslash palp\{288\} = \textbackslash palp\{320\} \dots Janet makes \textbackslash boxed\{320\} \dots \\
+     & on 6304 & 16 & no & 279 & \dots Average\textasciicircum\{-duck\}Cday. \dots Daily cost price Invest = Earned at period cost Previously \\
+     & on 6305 & 16 & no & 501 & \dots ordinary questions. Equivalent thinking find a link according wise. Clear struct alternative. \\
+    GSM8K-0001 (6) & target & 12 & no & 338 & \dots a speed of 8 miles per hour to maintain an average speed of 4 miles per hour over the entire 12-mile trail. \\
+     & original draft & 4 & no & 395 & \dots an average speed of 2 miles per hour to achieve an average speed of 4 miles per hour for the entire trail. \\
+     & on 6305 & 50 & no & 512 (cut) & \dots use 12 * 4 mph divided by 50mills in the function create the average speed if to her five \\
+    \midrule
+    & speculative, $\gamma=4$ & \multicolumn{2}{c}{accepted / examined} & tokens & opening of the continuation \\
+    \midrule
+    GSM8K-0000 & original & \multicolumn{2}{c}{49 / 52} & 64 (cap) & To calculate how much Janet makes every day at the farmers' market, we \\
+     & off 6304 & \multicolumn{2}{c}{46 / 55} & 64 (cap) & To calculate how much Janet makes every day from selling the eggs \dots \\
+     & off 6305 & \multicolumn{2}{c}{44 / 55} & 64 (cap) & To calculate how much Janet makes every day at the farmers' market, we \\
+     & on 6304 & \multicolumn{2}{c}{45 / 56} & 64 (cap) & (identical opening) \\
+     & on 6305 & \multicolumn{2}{c}{46 / 55} & 64 (cap) & (identical opening) \\
+     & target only & \multicolumn{2}{c}{n/a} & 64 (cap) & To calculate how much Janet makes each day at the \dots \\
+    SHORT-familiar-0000 (May) & every draft & \multicolumn{2}{c}{4 / 4} & 2 (EOS) & May \\
+    SHORT-shifted-0000 (October) & every draft & \multicolumn{2}{c}{4 / 4} & 2 (EOS) & October \\
+    \bottomrule
+  \end{tabular}
+  \caption{\textbf{Task 3: Aligned matched-prompt cases.} Standalone answers (repetition 0) and $\gamma=4$ speculative continuations beside their adjacent target-only runs. Fixed rule: the first prompt of each workload, plus the first math prompt where on-policy 6305 is cut at the 512-token cap and the original draft is not. Sources: \file{qualitative\_cases.jsonl}, \file{qualitative.py}.}
+  \label{tab:t3cases}
+\end{table}

@@ -1,0 +1,41 @@
+{
+  "method": "on_policy",
+  "seed": 6304,
+  "quota": {
+    "math": 30000,
+    "short": 10000
+  },
+  "scored": {
+    "math": 30000,
+    "short": 10000
+  },
+  "presentations": 833,
+  "updates": 157,
+  "update_sizes_first_last": [
+    256,
+    64
+  ],
+  "skipped_updates": 1,
+  "truncated_presentations": 2,
+  "student_params": 494032768,
+  "adapter_params": 1081344,
+  "times_s": {
+    "rollout_s": 1815.3348379609997,
+    "teacher_scoring_s": 43.629136503001746,
+    "student_fwd_bwd_s": 135.11469525100438,
+    "optimizer_s": 1.0310209780001287,
+    "wall": 1998.3053764229999
+  },
+  "teacher_pool_cost": null,
+  "peak_allocated_mb": 5275.07470703125,
+  "final_kl_per_token": 0.05334615289029898,
+  "env": {
+    "python": "3.13.16",
+    "torch": "2.8.0+cu126",
+    "transformers": "4.57.1",
+    "cuda": "12.6",
+    "gpu": "Tesla T4",
+    "huggingface_hub": "0.36.2",
+    "gpu_memory_gb": 14.6
+  }
+}

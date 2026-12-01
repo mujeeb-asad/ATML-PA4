@@ -1,0 +1,66 @@
+\section{Task 2: Exact attention, associative recall and KV-cache memory}
+\label{sec:task2}
+
+Three implementations of causal attention agree numerically but differ widely in cost. Dense attention stores all $L\times L$ scores $s_{ij}=q_i^\top k_j/\sqrt{d}$ for a sequence of length $L$. The tiled version visits $128\times128$ tiles instead, keeping per query row a running maximum $m$, normaliser $\ell$ and accumulator $o$ in FP32:
+\begin{equation}
+m'=\max\big(m,\max_j s_j\big),\qquad \ell'=e^{m-m'}\ell+\sum\nolimits_j e^{s_j-m'},\qquad o'=e^{m-m'}o+\sum\nolimits_j e^{s_j-m'}v_j ,
+\end{equation}
+and returns $o/\ell$. The third is PyTorch's fused scaled dot-product attention (SDPA), which runs FlashAttention in FP16 (Table~\ref{tab:task2backends}). All pass a causality test and agree to $2.4\times10^{-6}$ in FP32. In FP16 the query-gradient error stays near $5\times10^{-4}$ for tiled and SDPA but grows to $6.9\times10^{-3}$ for dense, which sums exponentials in FP16 (Figure~\ref{fig:task2a}c). At $L=8{,}192$ a forward plus backward pass takes 4.1\,ms and 201\,MiB with SDPA against 278\,ms and 7,385\,MiB dense. Our Python tiling saves memory only in the forward pass, since its autograd backward stores every tile. Explanation for its slowness: per-tile kernel launches, as the fused kernel runs the same forward in 1.07\,ms, not 1,374.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_task2_attn.pdf}
+  \caption{\textbf{Exact attention against sequence length.} Forward plus backward (a) time and (b) peak allocated memory, and (c) relative $\partial Q$ error against dense FP32, for $B=2$, $H=4$, $d=64$, mean of 10 repetitions; FP16 solid, FP32 dashed. Sources: \file{part\_a/timing.csv}, \file{accuracy.csv}.}
+  \label{fig:task2a}
+\end{figure}
+
+Multi-query associative recall (MQAR) tests which past tokens an attention pattern can reach. Each sequence starts with $K$ key and value pairs, and a query at distance $d$ from its key must return the value $d-1$ positions back. Near sets have $d<64$, far sets $d\ge128$, mixed sets both. Every model has two blocks and 436,800 parameters and trains 4,500 updates per seed. A window over the last $W=64$ positions carries information at most
+\begin{equation}
+2(W-1)=126 \text{ positions back in two layers},
+\end{equation}
+so far queries are out of its reach. Dilated heads, reading every fourth position up to 252 back, reach all distances via a local head.
+
+Dense attention learns every set, while restricted operators meet their reach limit or fail to learn (Figure~\ref{fig:task2b}a). Dense is perfect at its training $K$; load only delays learning (Figure~\ref{fig:task2b}b). Windows are perfect within reach and at label chance (0.015) beyond it, as is trained dense with the window imposed at test time. Three fail to learn within the budget: the window trained on mixed data (0.071 on reachable near queries), both dilated models (at the $1/K$ guessing level) and linear attention on some seeds at $K=8$ and 16 (Table~\ref{tab:task2mqar}). Fewer attended positions do not cut measured cost, as masks are dense boolean tensors and linear attention stores its prefix sums (Table~\ref{tab:task2cost}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.9\linewidth]{fig_task2_mqar.pdf}
+  \caption{\textbf{Associative recall.} (a) Mixed-set test accuracy by evaluation $K$ and distance bin, mean of 3 seeds on 1,024 sequences per set; rows give training $K$ and regime. (b) $K=16$ training loss, linear per seed. (c) B3 development accuracy ($K=16$, mixed), seed range shaded. Sources: \file{mqar/test\_summary.csv}, \file{curves.csv}, \file{dev\_curves.csv}.}
+  \label{fig:task2b}
+\end{figure}
+
+Our intervention, B3, shows that the dilated failure is a training problem, not a reach limit. Only 21.9\% of $K=16$ mixed queries have $d\le64$, within a local head's direct reach. B3 trains the same dilated $K=16$ model on near data for the first $s$ updates, then on mixed data, with no added parameters, state or attended positions. A rule fixed before training, mean development accuracy, chose $s=1{,}000$ from $\{1{,}000, 2{,}000, 3{,}000\}$ (Figure~\ref{fig:task2b}c). We predicted near accuracy of at least 0.90 but far accuracy of at most about 0.32, assuming only aligned far queries (offset $d-1$ a multiple of 4) are readable. On the $K=16$ test sets, near accuracy rises from 0.066 to 0.999 ($+93.3$\pp\ci{93.1}{93.5}, paired bootstrap over sequences). Far accuracy rises from 0.063 to 0.841 ($+77.8$\pp\ci{77.3}{78.3}) and mixed from 0.065 to 0.920, contradicting the ceiling. Unaligned far queries reach 0.788, so the model also learns two-layer paths. Explanation: the baseline failed to optimise, not to reach.
+
+Compressing a pretrained model's key and value (KV) cache to one byte budget shows what each policy keeps. Qwen2.5-1.5B-Instruct answers 180 prompts greedily, each hiding a five-digit code in about 2.6k or 5.2k context tokens; the evidence tokens stating it serve only for scoring. Policies compress the prefilled context cache, then question and answer run on top at their original positions. Uncompressed, this matches a full forward pass (logits within 0.11) and generation on all prompts. Quantization stores groups of 64 values as bit-packed rounded codes with an FP16 scale and an FP16 offset (the group minimum), and only for complete 64-token blocks. The budget is the packed INT4 cache in the channel layout, which groups each key channel over 64 tokens,
+\begin{equation}
+M_4(L)=2n_\ell H_{kv}d_h\big[\lfloor L/64\rfloor(32+4)+2\,(L \bmod 64)\big]\ \text{bytes},
+\end{equation}
+for $L$ context tokens, $n_\ell$ layers and $H_{kv}$ heads of size $d_h$ (32 bytes of codes and 4 of metadata per group), 28.1 to 29.8\% of FP16. This layout follows KIVI; the token layout instead groups keys and values within each token. Eviction keeps 8 initial and 64 recent tokens and fills the budget with the latest tokens or those the question attends to most (inspired by SnapKV), never seeing the code. The hybrid keeps fewer FP16 tokens and stores the rest as INT2.
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{2.6pt}
+  \begin{tabular}{lcccccccc}
+    \toprule
+    Method & acc. & $\Delta$ acc. (pp) & NLL & KL & evid. & bytes & K / V err. & FP16 pos. \\
+    \midrule
+    FP16 reference & 100.0 & n/a & 0.0010 & n/a & n/a & 100.0 & n/a & all \\
+    Sink + recent & 33.3 & $-66.7$ \ci{$-73.3$}{$-59.4$} & 1.833 & 2.098 & 33.3 & 28.7 & n/a & 756 / 1,490 \\
+    Question-aware & 100.0 & 0.0 \ci{0.0}{0.0} & 0.0008 & 0.0012 & 100.0 & 28.7 & n/a & 756 / 1,490 \\
+    INT4 token & 0.0 & $-100.0$ \ci{$-100.0$}{$-100.0$} & 4.416 & 5.613 & n/a & 28.7 & .147 / .098 & n/a \\
+    INT4 channel-K & 100.0 & 0.0 \ci{0.0}{0.0} & 0.0017 & 0.0026 & n/a & 28.7 & .007 / .098 & n/a \\
+    Hybrid (INT2) & 98.3 & $-1.7$ \ci{$-3.9$}{0.0} & 0.0165 & 0.0201 & 99.4 & 27.8 & .032 / .463 & 388 / 737 \\
+    \bottomrule
+  \end{tabular}
+  \caption{\textbf{KV policies at the matched INT4 budget.} 180 prompts. Acc.: exact match (\%), $\Delta$ against FP16 with paired bootstrap 95\% intervals. NLL: gold-code NLL per digit. KL: post-prefill $\mathrm{KL}(p_{\mathrm{FP16}}\|p)$. Evid.: evidence kept in FP16 (\%). Bytes: context over FP16 (\%). Err.: K / V reconstruction error. FP16 pos.: at 2,048 / 4,096. Sources: \file{kv/method\_summary.csv}, \file{paired\_differences.csv}.}
+  \label{tab:task2kv}
+\end{table}
+
+At equal bytes, question-aware eviction and channel-layout INT4 keep every answer, while recency eviction and token-layout INT4 fail (Table~\ref{tab:task2kv}, with likelihood, divergence, evidence and bytes). Recency eviction is right exactly when the evidence sits at the end, in every length, position and distractor cell (Table~\ref{tab:task2cells}). The hybrid misses three prompts, each with 3 of 27 evidence tokens in INT2; likelihood, not accuracy, separates it from question-aware eviction (NLL $+0.016$\ci{0.002}{0.035}). A post-hoc diagnostic on 36 prompts traces the token-layout collapse to the keys: INT8 keys or keys with their per-channel mean removed succeed, while smaller groups or FP16 outlier channels do not. Explanation: on average 57\% of key energy is a per-channel offset $c$ nearly constant over tokens, and a constant shift leaves attention unchanged,
+\begin{equation}
+\mathrm{softmax}_j\big(q^\top(k_j+c)\big)=\mathrm{softmax}_j\big(q^\top k_j\big),
+\end{equation}
+so token-layout groups waste their 16 levels on $c$ (error 0.19 of the varying part; channel-wise 0.064).
+
+Byte savings do not become memory or time savings. All policies pay the same FP16 prefill, so eviction cannot lower its peak. Eviction then frees 77 to 190\,MB of allocated memory, while INT4 adds 22\,MB, as it is expanded to FP16, and unpacking slows a decode step 1.5 to 16 times at batch 1 and 8 (Table~\ref{tab:task2bench}). Figure~\ref{fig:task2masks} shows kept positions and answers on eight prompts fixed in advance.

@@ -1,0 +1,54 @@
+{
+  "rows": [
+    {
+      "run": "off_policy_s6304",
+      "prompts": 8,
+      "positions": 738,
+      "argmax_agreement": 0.9986449864498645,
+      "argmax_disagreements": 1,
+      "max_abs_logit_diff": 0.265625,
+      "max_kl_merged_unmerged": 0.0005161297740414739,
+      "max_top1_prob_diff": 0.011411845684051514
+    },
+    {
+      "run": "off_policy_s6305",
+      "prompts": 8,
+      "positions": 738,
+      "argmax_agreement": 0.9932249322493225,
+      "argmax_disagreements": 5,
+      "max_abs_logit_diff": 0.3125,
+      "max_kl_merged_unmerged": 0.0043113138526678085,
+      "max_top1_prob_diff": 0.04350852966308594
+    },
+    {
+      "run": "on_policy_s6304",
+      "prompts": 8,
+      "positions": 738,
+      "argmax_agreement": 0.997289972899729,
+      "argmax_disagreements": 2,
+      "max_abs_logit_diff": 0.1953125,
+      "max_kl_merged_unmerged": 0.0013703865697607398,
+      "max_top1_prob_diff": 0.025229334831237793
+    },
+    {
+      "run": "on_policy_s6305",
+      "prompts": 8,
+      "positions": 738,
+      "argmax_agreement": 0.997289972899729,
+      "argmax_disagreements": 2,
+      "max_abs_logit_diff": 0.18359375,
+      "max_kl_merged_unmerged": 0.0009560788166709244,
+      "max_top1_prob_diff": 0.017123878002166748
+    }
+  ],
+  "note": "numerical check on a modal l4; task 3 timings are t4",
+  "env": {
+    "python": "3.11.12",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.1",
+    "cuda": "12.8",
+    "gpu": "NVIDIA L4",
+    "huggingface_hub": "0.36.2",
+    "gpu_memory_gb": 22.1
+  }
+}

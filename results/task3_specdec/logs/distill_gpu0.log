@@ -1,0 +1,47 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+/kaggle/working/ATML-PA4/task3_specdec/distill.py:134: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  upd_loss += float(kl_sum)
+[off_policy_s6304] 50 presentations, scored {'math': 1883, 'short': 592}, updates 9
+[off_policy_s6304] 100 presentations, scored {'math': 3606, 'short': 1149}, updates 18
+[off_policy_s6304] 150 presentations, scored {'math': 5435, 'short': 1767}, updates 28
+[off_policy_s6304] 200 presentations, scored {'math': 7324, 'short': 2421}, updates 38
+[off_policy_s6304] 250 presentations, scored {'math': 9161, 'short': 3002}, updates 47
+[off_policy_s6304] 300 presentations, scored {'math': 11344, 'short': 3722}, updates 58
+[off_policy_s6304] 350 presentations, scored {'math': 12661, 'short': 4208}, updates 65
+[off_policy_s6304] 400 presentations, scored {'math': 14485, 'short': 4794}, updates 75
+[off_policy_s6304] 450 presentations, scored {'math': 16017, 'short': 5331}, updates 83
+[off_policy_s6304] 500 presentations, scored {'math': 17862, 'short': 5890}, updates 92
+[off_policy_s6304] 550 presentations, scored {'math': 19837, 'short': 6614}, updates 103
+[off_policy_s6304] 600 presentations, scored {'math': 21484, 'short': 7192}, updates 112
+[off_policy_s6304] 650 presentations, scored {'math': 23592, 'short': 7859}, updates 122
+[off_policy_s6304] 700 presentations, scored {'math': 25556, 'short': 8469}, updates 132
+[off_policy_s6304] 750 presentations, scored {'math': 26864, 'short': 8950}, updates 139
+[off_policy_s6304] 800 presentations, scored {'math': 28736, 'short': 9545}, updates 149
+[off_policy_s6304] done: 841 presentations, 157 updates, 177 s
+`torch_dtype` is deprecated! Use `dtype` instead!
+/kaggle/working/ATML-PA4/task3_specdec/distill.py:134: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  upd_loss += float(kl_sum)
+[on_policy_s6304] 50 presentations, scored {'math': 1965, 'short': 593}, updates 9
+[on_policy_s6304] 100 presentations, scored {'math': 3885, 'short': 1257}, updates 20
+[on_policy_s6304] 150 presentations, scored {'math': 5411, 'short': 1817}, updates 28
+[on_policy_s6304] 200 presentations, scored {'math': 7283, 'short': 2429}, updates 37
+[on_policy_s6304] 250 presentations, scored {'math': 9044, 'short': 2956}, updates 46
+[on_policy_s6304] 300 presentations, scored {'math': 11198, 'short': 3680}, updates 58
+[on_policy_s6304] 350 presentations, scored {'math': 12574, 'short': 4179}, updates 65
+[on_policy_s6304] 400 presentations, scored {'math': 14444, 'short': 4768}, updates 75
+[on_policy_s6304] 450 presentations, scored {'math': 16052, 'short': 5348}, updates 83
+[on_policy_s6304] 500 presentations, scored {'math': 17707, 'short': 5879}, updates 92
+[on_policy_s6304] 550 presentations, scored {'math': 19979, 'short': 6623}, updates 103
+[on_policy_s6304] 600 presentations, scored {'math': 21461, 'short': 7092}, updates 111
+[on_policy_s6304] 650 presentations, scored {'math': 23354, 'short': 7796}, updates 121
+[on_policy_s6304] 700 presentations, scored {'math': 25423, 'short': 8439}, updates 132
+[on_policy_s6304] 750 presentations, scored {'math': 26888, 'short': 8954}, updates 140
+[on_policy_s6304] 800 presentations, scored {'math': 28969, 'short': 9629}, updates 150
+[on_policy_s6304] done: 833 presentations, 157 updates, 1998 s
+`torch_dtype` is deprecated! Use `dtype` instead!
+[merge] off_policy_s6304: merged in 6.15 s, max |logit diff| merged vs unmerged 0.1875
+[merge] on_policy_s6304: merged in 1.48 s, max |logit diff| merged vs unmerged 0.2578
+`torch_dtype` is deprecated! Use `dtype` instead!
+[banks] students done
